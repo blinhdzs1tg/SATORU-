@@ -2,9 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Rổ Satoru nhà Ethera</title>
-    <!-- Google Fonts chuẩn Tiếng Việt 100% -->
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
     
     <!-- THƯ VIỆN GOOGLE FIREBASE & YOUTUBE IFRAME API CHÍNH THỨC -->
@@ -67,20 +66,20 @@
         .luxury-heart-svg {
             width: 17px; height: 17px; display: inline-block; vertical-align: middle;
             fill: url(#heartGradient); filter: drop-shadow(0 0 5px rgba(244, 63, 94, 0.6));
-            animation: heartBeat 2s ease-in-out infinite; margin: 0 4px;
+            animation: heartBeat 2.2s ease-in-out infinite; margin: 0 4px; will-change: transform;
         }
         @keyframes heartBeat {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(244, 63, 94, 0.5)); }
-            50% { transform: scale(1.15); filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.9)); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.14); }
         }
         .luxury-sparkle-svg {
             width: 14px; height: 14px; display: inline-block; vertical-align: middle;
-            fill: url(#starGradient); filter: drop-shadow(0 0 6px rgba(254, 205, 211, 0.7));
-            animation: sparklePulse 2.5s infinite ease-in-out; margin: 0 4px;
+            fill: url(#starGradient); filter: drop-shadow(0 0 5px rgba(254, 205, 211, 0.65));
+            animation: sparklePulse 2.6s infinite ease-in-out; margin: 0 4px; will-change: transform, opacity;
         }
         @keyframes sparklePulse {
             0%, 100% { opacity: 0.6; transform: scale(0.9); }
-            50% { opacity: 1; transform: scale(1.18); filter: drop-shadow(0 0 10px #fff); }
+            50% { opacity: 1; transform: scale(1.16); }
         }
 
         [contenteditable="true"] {
@@ -96,7 +95,7 @@
 
         .sparkle-particle {
             position: fixed; pointer-events: none; z-index: 9999999;
-            color: #ff758c; font-size: 16px; user-select: none;
+            color: #ff758c; font-size: 16px; user-select: none; will-change: transform, opacity;
             animation: starBurstAnim 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
             text-shadow: 0 0 8px rgba(255, 117, 140, 0.9), 0 0 16px rgba(229, 9, 20, 0.6);
         }
@@ -118,12 +117,12 @@
         .intro-aurora {
             position: absolute; width: clamp(320px, 70vw, 750px); height: clamp(320px, 70vw, 750px);
             background: radial-gradient(circle, rgba(244, 63, 94, 0.25) 0%, rgba(139, 92, 246, 0.18) 40%, rgba(6, 182, 212, 0.08) 65%, transparent 75%);
-            border-radius: 50%; filter: blur(60px); animation: auroraPulse 4s ease-in-out infinite alternate;
-            pointer-events: none; z-index: 2;
+            border-radius: 50%; filter: blur(55px); animation: auroraPulse 4s ease-in-out infinite alternate;
+            pointer-events: none; z-index: 2; will-change: transform, opacity;
         }
         @keyframes auroraPulse {
-            0% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
-            100% { transform: scale(1.25) rotate(45deg); opacity: 1; filter: blur(45px); }
+            0% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+            100% { transform: scale(1.2) rotate(35deg); opacity: 1; }
         }
         .intro-content-wrap { position: relative; z-index: 3; max-width: 900px; pointer-events: none; }
         .intro-title-line1 {
@@ -190,7 +189,7 @@
         /* ADMIN STRIP */
         #admin-strip {
             display: none; background: #12141c; border-bottom: 1px solid var(--crimson);
-            padding: 8px 5%; position: fixed; top: 58px; left: 0; width: 100%; z-index: 999;
+            padding: 8px 5%; position: fixed; top: calc(54px + env(safe-area-inset-top)); left: 0; width: 100%; z-index: 999;
             flex-direction: column; gap: 8px; font-size: 0.8rem;
         }
         #admin-strip.open { display: flex; }
@@ -231,6 +230,9 @@
             position: absolute; top: 50%; left: 50%; width: 100vw; height: 56.25vw;
             min-height: 100vh; min-width: 177.77vh; transform: translate(-50%, -50%);
             z-index: 1; pointer-events: none; border: none; filter: brightness(0.85); display: none;
+        }
+        .hero-iframe iframe {
+            width: 100%; height: 100%; border: none; display: block;
         }
         .hero-bottom-fade {
             position: absolute; inset: 0; z-index: 2;
@@ -502,12 +504,68 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
             transform: skewX(-25deg); transition: left 0.8s ease; pointer-events: none; z-index: 5;
             animation: cardGlassShine 6s infinite ease-in-out;
+            animation-play-state: paused;
+        }
+        .featured-showcase-wrap.in-view .featured-super-card::before {
+            animation-play-state: running;
         }
         @keyframes cardGlassShine {
             0%, 70% { left: -150%; }
             85%, 100% { left: 150%; }
         }
         .featured-super-card:hover::before { left: 150%; }
+
+        .featured-carousel-shell {
+            position: relative; width: 100%;
+        }
+        .featured-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 12;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(10, 12, 18, 0.72); border: 1px solid rgba(255,255,255,0.22);
+            color: #fff; font-size: 1.25rem; line-height: 1; cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+            transition: var(--transition); backdrop-filter: blur(8px);
+        }
+        .featured-nav-btn:hover { background: var(--crimson); border-color: var(--crimson); transform: translateY(-50%) scale(1.08); }
+        .featured-nav-btn.prev { left: 12px; }
+        .featured-nav-btn.next { right: 12px; }
+        .featured-dots-row {
+            display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 6px;
+        }
+        .featured-dot {
+            width: 7px; height: 7px; border-radius: 99px; border: none; padding: 0;
+            background: rgba(12, 13, 18, 0.22); cursor: pointer; transition: all 0.25s ease;
+        }
+        .featured-dot.active {
+            width: 22px; background: var(--crimson);
+        }
+        @media(max-width: 768px) {
+            .featured-nav-btn { width: 32px; height: 32px; font-size: 1.05rem; }
+            .featured-nav-btn.prev { left: 8px; }
+            .featured-nav-btn.next { right: 8px; }
+        }
+
+        /* DRIVE MODE BAR */
+        .drive-mode-bar {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .drive-mode-pill {
+            background: #fff; border: 1px solid rgba(0,0,0,0.1); color: #3c404e;
+            padding: 7px 14px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+            letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer;
+            transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .drive-mode-pill:hover { border-color: var(--crimson); color: var(--crimson); }
+        .drive-mode-pill.active {
+            background: #0c0d12; border-color: #0c0d12; color: #fff;
+            box-shadow: 0 6px 16px rgba(12, 13, 18, 0.2);
+        }
+        .drive-mode-pill.fav-pill.active {
+            background: var(--crimson); border-color: var(--crimson); color: #fff;
+            box-shadow: 0 6px 16px var(--crimson-glow);
+        }
 
         .featured-super-card::after {
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
@@ -586,11 +644,13 @@
 
         /* 5.2. GRID NHÂN VẬT */
         .char-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; width: 100%;
-            align-items: stretch;
+            display: flex; align-items: flex-start; gap: 20px; width: 100%;
+        }
+        .char-masonry-col {
+            flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px;
         }
         .empty-roster-box {
-            grid-column: 1 / -1; text-align: center; padding: 55px 20px; border: 2px dashed rgba(0,0,0,0.15);
+            width: 100%; text-align: center; padding: 55px 20px; border: 2px dashed rgba(0,0,0,0.15);
             border-radius: 14px; background: rgba(255,255,255,0.6); color: var(--cream-muted);
         }
         .empty-roster-box span { display: block; font-size: 1.8rem; color: var(--crimson); margin-bottom: 8px; }
@@ -598,7 +658,7 @@
         .char-card {
             background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08);
             box-shadow: 0 4px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column;
-            transition: var(--transition); position: relative; height: 100%;
+            transition: var(--transition); position: relative; height: auto; width: 100%;
         }
         .char-card:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
         .char-card.is-pinned { border: 2px solid var(--crimson); }
@@ -624,10 +684,10 @@
         .char-badge-list { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; gap: 4px; flex-wrap: wrap; }
         .char-badge { background: rgba(0,0,0,0.85); color: #fff; font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 
-        .char-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .char-name { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: #0c0d12; margin-bottom: 4px; word-break: break-word; }
-        .char-desc { font-size: 0.82rem; color: var(--cream-muted); line-height: 1.5; margin-bottom: 10px; word-break: break-word; }
-        .char-tags-text { font-size: 0.75rem; color: var(--crimson); font-weight: 700; word-break: break-word; line-height: 1.4; }
+        .char-body { padding: 14px 16px; display: flex; flex-direction: column; }
+        .char-name { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: #0c0d12; margin-bottom: 4px; word-break: break-word; overflow-wrap: anywhere; }
+        .char-desc { font-size: 0.82rem; color: var(--cream-muted); line-height: 1.5; margin-bottom: 10px; word-break: break-word; overflow-wrap: anywhere; }
+        .char-tags-text { font-size: 0.75rem; color: var(--crimson); font-weight: 700; word-break: break-word; overflow-wrap: anywhere; line-height: 1.4; }
         .like-btn { background: none; border: none; cursor: pointer; font-weight: 700; font-size: 0.85rem; color: #525666; display: flex; align-items: center; gap: 4px; }
         .like-btn.liked { color: var(--crimson); transform: scale(1.08); }
 
@@ -646,7 +706,8 @@
         .pg-ellipsis { color: #888; font-weight: 700; padding: 0 4px; }
 
         @media(max-width: 768px) {
-            .char-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+            .char-grid { gap: 10px !important; }
+            .char-masonry-col { gap: 10px !important; }
             .char-header-banner { height: 135px; }
             .char-avatar-glow-box { width: 85px; height: 85px; border-radius: 10px; }
             .char-body { padding: 10px 8px; }
@@ -661,6 +722,23 @@
             .guide-block { padding: 20px; }
             .guide-header-title { font-size: 0.78rem; }
         }
+        @media(max-width: 380px) {
+            .logo-text { font-size: 0.88rem; }
+            .logo-text .luxury-sparkle-svg { display: none; }
+            .logo-text .luxury-heart-svg { width: 13px; height: 13px; margin: 0 2px; }
+        }
+
+        /* SKELETON LOADING */
+        .char-skeleton-card {
+            background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04); padding-bottom: 14px;
+            animation: skeletonPulse 1.3s ease-in-out infinite alternate;
+        }
+        .char-skeleton-banner { height: 185px; background: #e8e3d8; }
+        .char-skeleton-line { height: 12px; border-radius: 6px; background: #ebe7dc; margin: 12px 14px 0; }
+        .char-skeleton-line.short { width: 55%; height: 10px; }
+        @media(max-width: 768px) { .char-skeleton-banner { height: 135px; } }
+        @keyframes skeletonPulse { from { opacity: 0.55; } to { opacity: 1; } }
 
         /* 6. FORUM */
         .divider-to-dark {
@@ -757,6 +835,63 @@
             align-items: center; gap: 6px; transition: var(--transition);
         }
         .modal-chat-btn:hover { background: #f1f5f9; transform: translateY(-2px); }
+        .detail-cat-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+        }
+        .share-card-btn {
+            background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14);
+            padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 600;
+            cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 4px;
+        }
+        .share-card-btn:hover { border-color: var(--crimson); color: #fff; }
+        .share-card-btn.copied { background: #10b981; border-color: #10b981; color: #fff; }
+
+        /* AGE VERIFICATION MODAL (MINIMALIST LUXURY) */
+        .nsfw-gate-card {
+            max-width: 390px !important; text-align: center; padding: 32px 26px 26px !important;
+            background: linear-gradient(180deg, #141720 0%, #0d0f15 100%) !important;
+            border: 1px solid rgba(255,255,255,0.12) !important;
+            overflow: hidden;
+        }
+        .nsfw-gate-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+        }
+        .nsfw-age-pill {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 4px 12px; border-radius: 999px; margin-bottom: 12px;
+            background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.45);
+            color: #ff4d6d; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px;
+        }
+        .nsfw-gate-actions {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px;
+        }
+        .nsfw-btn-confirm {
+            background: var(--crimson); color: #fff; border: 1px solid var(--crimson);
+            padding: 11px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+            cursor: pointer; transition: var(--transition);
+        }
+        .nsfw-btn-confirm:hover { box-shadow: 0 6px 20px var(--crimson-glow); transform: translateY(-1px); }
+        .nsfw-btn-decline {
+            background: rgba(255,255,255,0.04); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.14);
+            padding: 11px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: var(--transition);
+        }
+        .nsfw-btn-decline:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        /* BACK TO TOP */
+        .back-to-top-btn {
+            position: fixed; right: 20px; bottom: 22px; z-index: 900;
+            width: 42px; height: 42px; border-radius: 50%;
+            background: rgba(12, 13, 18, 0.85); color: #fff;
+            border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+            font-size: 1.1rem; font-weight: 700; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transform: translateY(10px);
+            transition: var(--transition); box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+        }
+        .back-to-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .back-to-top-btn:hover { background: var(--crimson); border-color: var(--crimson); }
 
         input, textarea, select {
             background: #090a0f; border: 1px solid rgba(255,255,255,0.14); color: #fff;
@@ -896,9 +1031,9 @@
         </div>
         <div>
             <div style="font-size:0.75rem; color:#888; letter-spacing:1px; margin-bottom:8px;" data-cms="contact_heading">KÊNH LIÊN HỆ</div>
-            <a id="linkFb" href="https://facebook.com" target="_blank" class="contact-card"><span data-cms="contact_fb">Facebook</span> ↗</a>
-            <a id="linkIg" href="https://instagram.com" target="_blank" class="contact-card"><span data-cms="contact_ig">Instagram</span> ↗</a>
-            <a id="linkDoki" href="https://dokichat.com" target="_blank" class="contact-card"><span data-cms="contact_doki">DokiChat</span> ↗</a>
+            <a id="linkFb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="contact-card"><span data-cms="contact_fb">Facebook</span> ↗</a>
+            <a id="linkIg" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-card"><span data-cms="contact_ig">Instagram</span> ↗</a>
+            <a id="linkDoki" href="https://dokichat.com" target="_blank" rel="noopener noreferrer" class="contact-card"><span data-cms="contact_doki">DokiChat</span> ↗</a>
         </div>
     </div>
 
@@ -909,7 +1044,7 @@
             muted loop playsinline preload="auto">
             <source id="mainVideoSource" src="https://videotourl.com/videos/1791993553264-7736ed0d-bbc4-4d12-8d32-0a6c0c573d3b.mp4" type="video/mp4">
         </video>
-        <iframe id="mainHeroIframe" class="hero-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <div id="mainHeroIframeBox" class="hero-iframe"><div id="mainHeroYtTarget"></div></div>
         <div class="hero-bottom-fade"></div>
 
         <div class="hero-content reveal">
@@ -1017,7 +1152,21 @@
                 <div class="featured-counter-tag" id="featuredCounterLabel"></div>
             </div>
 
-            <div class="featured-scroll-matrix" id="featuredMatrixContainer"></div>
+            <div class="featured-carousel-shell">
+                <button type="button" class="featured-nav-btn prev" id="featuredPrevBtn" onclick="stepFeaturedSlide(-1)" aria-label="Mẫu trước">‹</button>
+                <div class="featured-scroll-matrix" id="featuredMatrixContainer"></div>
+                <button type="button" class="featured-nav-btn next" id="featuredNextBtn" onclick="stepFeaturedSlide(1)" aria-label="Mẫu tiếp theo">›</button>
+            </div>
+            <div class="featured-dots-row" id="featuredDotsWrap"></div>
+        </div>
+
+        <!-- DRIVE MODE SELECTOR -->
+        <div class="drive-mode-bar reveal" id="driveModeBar">
+            <button type="button" class="drive-mode-pill active" data-mode="ALL" onclick="setDriveMode('ALL')">Tất cả</button>
+            <button type="button" class="drive-mode-pill" data-mode="SFW" onclick="setDriveMode('SFW')">Civic · SFW</button>
+            <button type="button" class="drive-mode-pill" data-mode="NSFW" onclick="setDriveMode('NSFW')">Redline · 18+</button>
+            <button type="button" class="drive-mode-pill" data-mode="Ngoài lề" onclick="setDriveMode('Ngoài lề')">Extra · Ngoài lề</button>
+            <button type="button" class="drive-mode-pill fav-pill" id="driveFavBtn" onclick="toggleFavoritesFilter()">♥ Đã thích (<span id="favCountBadge">0</span>)</button>
         </div>
 
         <!-- THANH TÌM KIẾM DẠNG CHIP -->
@@ -1161,15 +1310,16 @@
 
     <!-- MODAL 1: CẢNH BÁO 18+ -->
     <div id="nsfwModal" class="modal-wrap">
-        <div class="modal-content" style="max-width:440px; text-align:center; padding:30px 20px;">
-            <div style="font-size:2.5rem; margin-bottom:8px;">⚠️</div>
-            <h2 style="font-family:var(--font-serif); color:var(--crimson); font-size:1.4rem; margin-bottom:8px;" data-cms="nsfw_modal_title">XÁC NHẬN ĐỘ TUỔI</h2>
-            <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:20px;" data-cms="nsfw_modal_desc">
-                Phân khu này chứa các nhân vật không áp dụng bộ lọc an toàn (18+). Bạn đã đủ 18 tuổi để tiếp tục truy cập chưa?
+        <div class="modal-content nsfw-gate-card">
+            <button class="modal-close" onclick="closeModal('nsfwModal')" aria-label="Đóng">✕</button>
+            <div class="nsfw-age-pill">REDLINE // 18+</div>
+            <h2 style="font-family:var(--font-serif); color:#fff; font-size:1.35rem; font-weight:700; margin-bottom:10px; letter-spacing:0.3px;" data-cms="nsfw_modal_title">XÁC NHẬN ĐỘ TUỔI</h2>
+            <p style="color:#94a3b8; font-size:0.86rem; line-height:1.6;" data-cms="nsfw_modal_desc">
+                Nội dung này thuộc phân khu 18+ không áp dụng bộ lọc an toàn. Vui lòng xác nhận bạn đã đủ 18 tuổi.
             </p>
-            <div style="display:flex; gap:10px; justify-content:center;">
-                <button class="btn-brand" style="background:var(--crimson); color:#fff;" onclick="confirmNSFW(true)">Có (Đủ 18)</button>
-                <button class="btn-brand" style="background:#282b37; color:#cbd5e1;" onclick="confirmNSFW(false)">Không (Ẩn)</button>
+            <div class="nsfw-gate-actions">
+                <button type="button" class="nsfw-btn-decline" onclick="confirmNSFW(false)">Ẩn 18+</button>
+                <button type="button" class="nsfw-btn-confirm" onclick="confirmNSFW(true)">Tôi đã đủ 18</button>
             </div>
         </div>
     </div>
@@ -1184,12 +1334,15 @@
             </div>
 
             <div style="position:relative; z-index:1; display:flex; gap:20px; flex-wrap:wrap; margin-bottom:16px;">
-                <div style="position:width:100%; max-width:210px; height:230px; border-radius:12px; overflow:hidden; margin:0 auto; border:2px solid rgba(255,255,255,0.95); box-shadow:0 0 20px rgba(229,9,20,0.5);">
+                <div style="position:relative; width:100%; max-width:210px; height:230px; border-radius:12px; overflow:hidden; margin:0 auto; border:2px solid rgba(255,255,255,0.95); box-shadow:0 0 20px rgba(229,9,20,0.5);">
                     <img id="detailImg" src="" style="width:100%; height:100%; object-fit:cover;">
                 </div>
                 <div style="flex:1; min-width:230px; display:flex; flex-direction:column; justify-content:center;">
                     <div>
-                        <div id="detailCat" style="color:var(--gold); font-size:0.75rem; font-weight:700; letter-spacing:1px;">SERIES</div>
+                        <div class="detail-cat-row">
+                            <div id="detailCat" style="color:var(--gold); font-size:0.75rem; font-weight:700; letter-spacing:1px;">SERIES</div>
+                            <button type="button" id="detailShareCardBtn" class="share-card-btn" onclick="copyShareCardUrl(this)">🔗 Chia sẻ thẻ</button>
+                        </div>
                         <h2 id="detailTitle" style="font-family:var(--font-serif); font-size:1.5rem; margin:4px 0; text-shadow:0 2px 5px rgba(0,0,0,0.95);">Tên Bot</h2>
                         <div id="detailTags" class="detail-tags-wrap"></div>
                         <p id="detailDesc" style="color:#e2e8f0; font-size:0.88rem; line-height: 1.6;"></p>
@@ -1204,7 +1357,7 @@
             <!-- PHẦN BÌNH LUẬN -->
             <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:16px; position:relative; z-index:1;">
                 <div class="comment-sort-bar" style="margin-bottom:12px;">
-                    <h3 style="font-family:var(--font-serif); font-size:1.05rem; color:#fff; white-space:nowrap;">CẢM NHẬN VỀ NHÂN VẬT</h3>
+                    <h3 style="font-family:var(--font-serif); font-size:1.05rem; color:#fff; white-space:nowrap;">CẢM NHẬN VỀ NHÂN VẬT <span id="charCommentCountBadge" style="color:#94a3b8; font-weight:500; font-size:0.85em;"></span></h3>
                     <select id="charCommentSortSelect" class="comment-sort-select" onchange="renderCharComments(currentCharId)">
                         <option value="newest">Mới nhất (Hoạt động)</option>
                         <option value="oldest">Cũ nhất</option>
@@ -1219,7 +1372,7 @@
                     </div>
                     <input type="text" id="charCommentText" placeholder="Để lại cảm nhận..." required>
                 </form>
-                <div id="charCommentFeed" style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto; overscroll-behavior:contain;"></div>
+                <div id="charCommentFeed" style="display:flex; flex-direction:column; gap:8px;"></div>
             </div>
         </div>
     </div>
@@ -1285,12 +1438,12 @@
             
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <div>
-                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">1. Dán link video (MP4 trực tiếp, YouTube, TikTok):</label>
-                    <input type="text" id="inputVideoUrl" placeholder="https://youtube.com/watch?v=... hoặc https://...mp4">
+                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">1. Dán link video trực tiếp (.mp4/.webm) hoặc YouTube (khuyên dùng .mp4 để tự có tiếng gốc & đồng bộ nhạc):</label>
+                    <input type="text" id="inputVideoUrl" placeholder="https://...mp4 hoặc https://youtube.com/watch?v=...">
                 </div>
 
                 <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px; border:1px dashed rgba(255,255,255,0.2);">
-                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">2. HOẶC tải file video từ máy/điện thoại:</label>
+                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">2. HOẶC tải file video ngắn từ máy/điện thoại:</label>
                     <input type="file" id="inputVideoFile" accept="video/mp4,video/webm" style="border:none; padding:2px 0; font-size:0.8rem;">
                 </div>
 
@@ -1348,29 +1501,42 @@
     <div id="adminAudioModal" class="modal-wrap">
         <div class="modal-content" style="max-width:520px;">
             <button class="modal-close" onclick="closeModal('adminAudioModal')">✕</button>
-            <h2 style="font-family:var(--font-serif); font-size:1.3rem; color:#ec4899; margin-bottom:12px;">🎵 CÀI ĐẶT NHẠC NỀN & TRÍCH XUẤT AUDIO</h2>
+            <h2 style="font-family:var(--font-serif); font-size:1.3rem; color:#ec4899; margin-bottom:10px;">🎵 CÀI ĐẶT NHẠC NỀN (ƯU TIÊN HƠN VIDEO)</h2>
+            <p style="font-size:0.76rem; color:#94a3b8; line-height:1.5; margin-bottom:12px;">
+                Khi chèn nhạc riêng, tiếng gốc của video nền sẽ tự động tắt để phát nhạc này. Nếu muốn dùng nhạc từ video TikTok, hãy tải file nhạc (.mp3/.m4a) hoặc file .mp4 về để lấy link trực tiếp hoặc chọn file bên dưới.
+            </p>
             
             <div style="display:flex; flex-direction:column; gap:12px;">
                 <div>
-                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">1. Link nhạc MP3 trực tiếp (hoặc link YouTube không quảng cáo):</label>
-                    <input type="text" id="inputAudioUrl" placeholder="https://...mp3 hoặc https://youtube.com/watch?v=...">
+                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">1. Link nhạc trực tiếp (.mp3, .m4a, .mp4) hoặc link YouTube:</label>
+                    <input type="text" id="inputAudioUrl" placeholder="https://...mp3, https://...mp4 hoặc https://youtube.com/watch?v=...">
                 </div>
 
                 <div style="background:rgba(255,255,255,0.04); padding:10px; border-radius:8px; border:1px dashed rgba(255,255,255,0.2);">
-                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">2. Tải file âm thanh MP3/M4A/WAV:</label>
+                    <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">2. Tải file âm thanh MP3/M4A/WAV (khuyên dùng file nhẹ &lt; 4MB):</label>
                     <input type="file" id="inputAudioFile" accept=".mp3,.wav,.m4a,.aac,.ogg,audio/*" style="border:none; padding:2px 0; font-size:0.8rem;">
                 </div>
 
                 <div style="background:rgba(236,72,153,0.08); padding:10px; border-radius:8px; border:1px dashed rgba(236,72,153,0.4);">
-                    <label style="font-size:0.75rem; color:#f472b6; font-weight:700; display:block; margin-bottom:3px;">⚡ 3. TRÍCH XUẤT NHẠC TỪ VIDEO TRỰC TIẾP (Không cần đổi đuôi MP3):</label>
-                    <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:6px;">Tải lên video (MP4/WebM), hệ thống sẽ tự động bóc tách dải âm thanh để làm nhạc nền:</div>
+                    <label style="font-size:0.75rem; color:#f472b6; font-weight:700; display:block; margin-bottom:3px;">⚡ 3. DÙNG ÂM THANH TỪ FILE VIDEO NGẮN (.mp4/.webm):</label>
+                    <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:6px;">Chọn file video ngắn (&lt; 4MB) để lấy phần âm thanh phát làm nhạc nền:</div>
                     <input type="file" id="inputExtractVideoFile" accept="video/mp4,video/webm" style="border:none; padding:2px 0; font-size:0.8rem;">
                 </div>
 
-                <button class="btn-brand" style="background:#ec4899; color:#fff;" onclick="applyCustomAudio()">LƯU NHẠC NỀN TOÀN CẦU</button>
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.78rem; color:#e2e8f0; cursor:pointer;">
+                    <input type="checkbox" id="inputAudioSyncWithVideo" checked style="width:auto;">
+                    <span>Lặp nhạc đồng bộ khớp đầu với vòng lặp Video nền (hợp video TikTok edit)</span>
+                </label>
+
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn-brand" style="background:#ec4899; color:#fff; flex:1;" onclick="applyCustomAudio()">LƯU NHẠC NỀN TOÀN CẦU</button>
+                    <button type="button" class="btn-brand" style="background:#282b37; color:#cbd5e1;" onclick="clearCustomAudio()">🗑 Gỡ nhạc (Dùng tiếng Video)</button>
+                </div>
             </div>
         </div>
     </div>
+
+    <button type="button" id="backToTopBtn" class="back-to-top-btn" onclick="scrollToTopSmooth()" aria-label="Lên đầu trang">↑</button>
 
     <script>
         let isAdmin = false;
@@ -1394,6 +1560,25 @@
 
         let bots = [];
         let globalThreads = [];
+        let rosterLoaded = false;
+        let rosterLoadError = false;
+        let pendingDeepLinkBotId = null;
+        const commentNodeIndex = {};
+        const inFlightLikeLocks = new Set();
+
+        function parseInitialDeepLinkBot() {
+            let botId = null;
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#bot=')) {
+                const raw = hash.slice(5).trim();
+                try { botId = decodeURIComponent(raw); } catch (e) { botId = raw; }
+            } else if (window.location.search) {
+                const params = new URLSearchParams(window.location.search);
+                const q = params.get('bot');
+                if (q) botId = q.trim();
+            }
+            if (botId) pendingDeepLinkBotId = botId;
+        }
 
         // PHÂN TRANG GOOGLE (TỐI ĐA 12 CHAR / TRANG)
         let currentPage = 1;
@@ -1404,15 +1589,283 @@
         let isFeaturedHovered = false;
         let currentFeaturedIndex = 0;
 
+        const DEFAULT_BOT_AVATAR = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+        const DEFAULT_BOT_BG = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80';
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHtml(str);
+        }
+
+        function sanitizeSafeUrl(rawUrl, options = {}) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
+            const allowDataMedia = Boolean(options.allowDataMedia);
+            // Loại bỏ ký tự điều khiển vô hình nhưng giữ nguyên cú pháp/hoa-thường/query/hash của URL hợp lệ
+            const cleaned = rawUrl.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+            if (!cleaned) return '';
+
+            // Kiểm tra scheme trên bản bỏ khoảng trắng để chặn kiểu "java\tscript:"
+            const compact = cleaned.replace(/\s+/g, '');
+            const schemeMatch = compact.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+
+            if (schemeMatch) {
+                const scheme = schemeMatch[1].toLowerCase();
+                if (scheme === 'http' || scheme === 'https') {
+                    if (!/^https?:\/\/\S+/i.test(cleaned)) return '';
+                    return cleaned;
+                }
+                if (allowDataMedia && scheme === 'data') {
+                    if (/^data:(image\/(png|jpe?g|gif|webp|avif|bmp)|video\/(mp4|webm|ogg)|audio\/[a-z0-9.+-]+)(;[a-z0-9=+.-]+)*;base64,[A-Za-z0-9+/=]+$/i.test(compact)) {
+                        return cleaned;
+                    }
+                    return '';
+                }
+                return '';
+            }
+
+            // Chặn protocol-relative kiểu //evil.com hoặc backslash \\evil.com
+            if (/^(\/\/|\\)/.test(cleaned)) return '';
+
+            // Nếu bắt đầu bằng www. mới thêm https://, còn relative path (./, /, tên file, ?, #) giữ nguyên
+            if (/^www\.[^\s/$.?#].\S*$/i.test(cleaned)) {
+                return 'https://' + cleaned;
+            }
+
+            // Relative path hợp lệ trỏ tới nhánh/file riêng của char hoặc anchor nội bộ
+            if (!/\s/.test(cleaned)) return cleaned;
+            return '';
+        }
+
+        function sanitizeCssBgUrl(rawUrl) {
+            const safe = sanitizeSafeUrl(rawUrl, { allowDataMedia: true });
+            if (!safe) return '';
+            return safe.replace(/["\\]/g, '\\$&');
+        }
+
+        function splitUrlTrailingPunctuation(rawMatch) {
+            let url = rawMatch;
+            let suffix = '';
+            while (url.length > 0) {
+                const lastChar = url.slice(-1);
+                if (/[.,;:!?]/.test(lastChar)) {
+                    suffix = lastChar + suffix;
+                    url = url.slice(0, -1);
+                } else if (lastChar === ')') {
+                    const openCount = (url.match(/\(/g) || []).length;
+                    const closeCount = (url.match(/\)/g) || []).length;
+                    if (closeCount > openCount) {
+                        suffix = lastChar + suffix;
+                        url = url.slice(0, -1);
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            return { url, suffix };
+        }
+
         function autoLinkUrls(text) {
-            if (!text || typeof text !== 'string') return text || '';
-            if (/<a\s+[^>]*href=/i.test(text)) return text;
+            if (!text || typeof text !== 'string') return '';
             const urlRegex = /((https?:\/\/|www\.)[^\s<>"']+)/gi;
-            return text.replace(urlRegex, function(url) {
-                let href = url;
-                if (!href.match(/^https?:\/\//i)) href = 'https://' + href;
-                return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="content-auto-link">${url}</a>`;
+            let result = '';
+            let lastIndex = 0;
+            let match;
+            while ((match = urlRegex.exec(text)) !== null) {
+                if (match.index > lastIndex) {
+                    result += escapeHtml(text.slice(lastIndex, match.index));
+                }
+                const { url, suffix } = splitUrlTrailingPunctuation(match[0]);
+                const safeHref = sanitizeSafeUrl(url);
+                if (safeHref) {
+                    result += `<a href="${escapeAttr(safeHref)}" target="_blank" rel="noopener noreferrer" class="content-auto-link">${escapeHtml(url)}</a>${escapeHtml(suffix)}`;
+                } else {
+                    result += escapeHtml(match[0]);
+                }
+                lastIndex = urlRegex.lastIndex;
+            }
+            if (lastIndex < text.length) {
+                result += escapeHtml(text.slice(lastIndex));
+            }
+            return result;
+        }
+
+        function autoLinkRichHtml(rawHtml) {
+            if (!rawHtml || typeof rawHtml !== 'string') return '';
+            try {
+                const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+                doc.querySelectorAll('script, style, iframe, object, embed, link, meta, base, form').forEach(el => el.remove());
+
+                doc.body.querySelectorAll('*').forEach(el => {
+                    Array.from(el.attributes).forEach(attr => {
+                        const name = attr.name.toLowerCase();
+                        if (name.startsWith('on') || name === 'srcdoc' || name === 'formaction') {
+                            el.removeAttribute(attr.name);
+                            return;
+                        }
+                        if (name === 'href' || name === 'src' || name === 'action') {
+                            const safe = sanitizeSafeUrl(attr.value, { allowDataMedia: el.tagName === 'IMG' });
+                            if (!safe) el.removeAttribute(attr.name);
+                            else el.setAttribute(attr.name, safe);
+                        }
+                    });
+                    if (el.tagName === 'A' && el.hasAttribute('href')) {
+                        const hrefVal = el.getAttribute('href') || '';
+                        if (!hrefVal.startsWith('#')) {
+                            el.setAttribute('target', '_blank');
+                            el.setAttribute('rel', 'noopener noreferrer');
+                        }
+                    }
+                });
+
+                const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+                const textNodes = [];
+                let node;
+                while ((node = walker.nextNode())) {
+                    if (!node.parentElement || !node.parentElement.closest('a')) {
+                        textNodes.push(node);
+                    }
+                }
+
+                const urlRegex = /((https?:\/\/|www\.)[^\s<>"']+)/gi;
+                textNodes.forEach(tNode => {
+                    const val = tNode.nodeValue || '';
+                    if (!/(https?:\/\/|www\.)/i.test(val)) return;
+                    const frag = doc.createDocumentFragment();
+                    let lastIdx = 0;
+                    let m;
+                    urlRegex.lastIndex = 0;
+                    while ((m = urlRegex.exec(val)) !== null) {
+                        if (m.index > lastIdx) {
+                            frag.appendChild(doc.createTextNode(val.slice(lastIdx, m.index)));
+                        }
+                        const { url, suffix } = splitUrlTrailingPunctuation(m[0]);
+                        const safeHref = sanitizeSafeUrl(url);
+                        if (safeHref) {
+                            const a = doc.createElement('a');
+                            a.href = safeHref;
+                            a.target = '_blank';
+                            a.rel = 'noopener noreferrer';
+                            a.className = 'content-auto-link';
+                            a.textContent = url;
+                            frag.appendChild(a);
+                            if (suffix) frag.appendChild(doc.createTextNode(suffix));
+                        } else {
+                            frag.appendChild(doc.createTextNode(m[0]));
+                        }
+                        lastIdx = urlRegex.lastIndex;
+                    }
+                    if (lastIdx < val.length) {
+                        frag.appendChild(doc.createTextNode(val.slice(lastIdx)));
+                    }
+                    tNode.parentNode.replaceChild(frag, tNode);
+                });
+
+                return doc.body.innerHTML;
+            } catch (err) {
+                return escapeHtml(rawHtml);
+            }
+        }
+
+        function normalizeBotLinks(bot) {
+            if (!bot || typeof bot !== 'object') return [];
+            let rawList = [];
+            if (Array.isArray(bot.links)) {
+                rawList = bot.links;
+            } else if (bot.links && typeof bot.links === 'object') {
+                rawList = Object.values(bot.links);
+            } else if (typeof bot.links === 'string' && bot.links.trim()) {
+                rawList = [{ label: 'Vào đoạn chat', url: bot.links.trim() }];
+            }
+
+            const cleaned = [];
+            const seenUrls = new Set();
+            rawList.forEach(item => {
+                if (!item) return;
+                const rawUrl = typeof item === 'string' ? item.trim() : String(item.url || '').trim();
+                if (!rawUrl || seenUrls.has(rawUrl)) return;
+                seenUrls.add(rawUrl);
+                const label = (typeof item === 'object' && item.label) ? String(item.label).trim() : 'Vào đoạn chat';
+                cleaned.push({ label: label || 'Vào đoạn chat', url: rawUrl });
             });
+
+            if (cleaned.length === 0 && typeof bot.link === 'string' && bot.link.trim()) {
+                cleaned.push({ label: 'Vào đoạn chat', url: bot.link.trim() });
+            }
+            return cleaned;
+        }
+
+        function getDisplayLikes(item) {
+            if (!item || typeof item !== 'object') return 0;
+            const likedByCount = (item.likedBy && typeof item.likedBy === 'object')
+                ? Object.values(item.likedBy).filter(Boolean).length
+                : 0;
+            return Math.max(Number(item.likes) || 0, likedByCount);
+        }
+
+        function hasUserLiked(item) {
+            return Boolean(item && item.likedBy && typeof item.likedBy === 'object' && item.likedBy[userToken] === true);
+        }
+
+        function runTransactionPromise(ref, updateFn) {
+            return new Promise((resolve, reject) => {
+                ref.transaction(
+                    updateFn,
+                    (error, committed, snapshot) => {
+                        if (error) reject(error);
+                        else resolve({ committed, snapshot });
+                    },
+                    false
+                );
+            });
+        }
+
+        async function toggleFirebaseNodeLike(nodePath, currentlyLiked, lockKey) {
+            if (!db || !nodePath || !userToken) return;
+            const tabLockKey = `ethera_like_lock_${userToken}_${lockKey}`;
+            const now = Date.now();
+            const existingTabLock = Number(localStorage.getItem(tabLockKey) || 0);
+            if (inFlightLikeLocks.has(lockKey) || (existingTabLock && now - existingTabLock < 3000)) {
+                return;
+            }
+
+            inFlightLikeLocks.add(lockKey);
+            localStorage.setItem(tabLockKey, String(now));
+
+            const userLikeRef = db.ref(`${nodePath}/likedBy/${userToken}`);
+            const likesRef = db.ref(`${nodePath}/likes`);
+
+            try {
+                if (!currentlyLiked) {
+                    const tx = await runTransactionPromise(userLikeRef, (curr) => (curr === true ? undefined : true));
+                    if (tx && tx.committed) {
+                        await runTransactionPromise(likesRef, (curr) => (Number(curr) || 0) + 1);
+                    }
+                } else {
+                    const snap = typeof userLikeRef.get === 'function'
+                        ? await userLikeRef.get()
+                        : await userLikeRef.once('value');
+                    if (snap && snap.val() === true) {
+                        await userLikeRef.remove();
+                        await runTransactionPromise(likesRef, (curr) => Math.max(0, (Number(curr) || 0) - 1));
+                    }
+                }
+            } catch (err) {
+                console.warn('Like transaction error:', err);
+            } finally {
+                inFlightLikeLocks.delete(lockKey);
+                localStorage.removeItem(tabLockKey);
+            }
         }
 
         function openModalById(id) {
@@ -1427,6 +1880,20 @@
         function closeModal(id) {
             const m = document.getElementById(id);
             if (m) m.classList.remove('open');
+            if (id === 'charDetailModal') {
+                if (activeCharCommentsListener) {
+                    activeCharCommentsListener.off();
+                    activeCharCommentsListener = null;
+                }
+                currentCharId = null;
+                const cBadge = document.getElementById('charCommentCountBadge');
+                if (cBadge) cBadge.textContent = '';
+                if (window.location.hash && window.location.hash.startsWith('#bot=')) {
+                    try { history.replaceState(null, '', window.location.href.split('#')[0]); } catch (e) {}
+                }
+            } else if (id === 'nsfwModal') {
+                pendingBotDetailId = null;
+            }
             const anyOpen = document.querySelector('.modal-wrap.open, #guideSubpage.active');
             if (!anyOpen) {
                 document.body.style.overflow = '';
@@ -1434,15 +1901,89 @@
             }
         }
 
+        function tryOpenPendingDeepLinkBot() {
+            if (!pendingDeepLinkBotId || !introDismissed || !rosterLoaded) return;
+            const target = bots.find(b => String(b.id) === String(pendingDeepLinkBotId) || String(b._fbKey) === String(pendingDeepLinkBotId));
+            pendingDeepLinkBotId = null;
+            if (target) handleCardClick(target.id);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.classList && e.target.classList.contains('modal-wrap')) {
+                if (['charDetailModal', 'rulesModal', 'nsfwModal'].includes(e.target.id)) {
+                    closeModal(e.target.id);
+                    return;
+                }
+            }
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('open') && e.target && e.target.closest && !e.target.closest('#sidebar, [onclick*="toggleSidebar"]')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            const openModals = Array.from(document.querySelectorAll('.modal-wrap.open'));
+            if (openModals.length > 0) {
+                let topModal = openModals[openModals.length - 1];
+                let maxZ = -1;
+                openModals.forEach(m => {
+                    const z = parseInt(getComputedStyle(m).zIndex, 10) || 0;
+                    if (z >= maxZ) { maxZ = z; topModal = m; }
+                });
+                closeModal(topModal.id);
+                return;
+            }
+            const guideSub = document.getElementById('guideSubpage');
+            if (guideSub && guideSub.classList.contains('active')) {
+                closeGuideSubpage();
+                return;
+            }
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
         let isAudioPlaying = false;
-        let userHasPausedManually = false;
-        let shouldPlayAudioWhenReady = false;
+        let isAudioMuted = false;
+        let hasCustomAudio = false;
+        let customAudioConfig = { url: '', syncWithVideo: true };
         let currentAudioType = 'html5';
         let currentAudioSrc = '';
         let isYtReady = false;
         let ytPlayer = null;
+        let currentVideoUrl = '';
+        let currentVideoType = 'html5';
+        let heroYtPlayer = null;
+        let isHeroYtReady = false;
         let introDismissed = false;
         let introAnimId = null;
+        let filterFavoritesOnly = false;
+        let searchDebounceTimer = null;
+        let lastSyncDriftCheck = 0;
+        const pendingYtApiCallbacks = [];
+
+        function ensureYtApiReady(callback) {
+            if (window.YT && window.YT.Player) {
+                callback();
+                return;
+            }
+            pendingYtApiCallbacks.push(callback);
+            if (!window.__etheraYtHooked) {
+                window.__etheraYtHooked = true;
+                const prevReady = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = () => {
+                    if (typeof prevReady === 'function') {
+                        try { prevReady(); } catch (e) {}
+                    }
+                    while (pendingYtApiCallbacks.length > 0) {
+                        const fn = pendingYtApiCallbacks.shift();
+                        try { fn(); } catch (e) {}
+                    }
+                };
+            }
+        }
 
         const DEFAULT_GUIDE_BLOCKS = [
             {
@@ -1479,44 +2020,186 @@
         ];
         let guideBlocks = DEFAULT_GUIDE_BLOCKS;
 
+        function updateSoundButtonUI() {
+            const btn = document.getElementById('soundToggleBtn');
+            if (!btn) return;
+            const active = introDismissed && !isAudioMuted;
+            btn.classList.toggle('playing', active);
+        }
+
+        function shouldLoopSyncHtml5() {
+            return Boolean(
+                hasCustomAudio &&
+                customAudioConfig.syncWithVideo &&
+                currentVideoType === 'html5' &&
+                currentAudioType === 'html5'
+            );
+        }
+
+        function applyAudioPriorityAndSyncState() {
+            const videoEl = document.getElementById('mainHeroVideo');
+            const audioEl = document.getElementById('mainAudioPlayer');
+
+            if (hasCustomAudio) {
+                // Ưu tiên nhạc riêng: tắt tiếng gốc của video nền
+                if (videoEl) videoEl.muted = true;
+                if (heroYtPlayer && isHeroYtReady && heroYtPlayer.mute) {
+                    try { heroYtPlayer.mute(); } catch (e) {}
+                }
+
+                if (currentAudioType === 'youtube') {
+                    if (ytPlayer && isYtReady) {
+                        try {
+                            ytPlayer.setVolume(100);
+                            if (isAudioMuted) ytPlayer.mute();
+                            else ytPlayer.unMute();
+                        } catch (e) {}
+                    }
+                } else if (audioEl) {
+                    audioEl.volume = 1;
+                    audioEl.muted = isAudioMuted;
+                }
+            } else {
+                // Không chèn nhạc riêng: mở tiếng gốc của video nền
+                if (audioEl) {
+                    audioEl.pause();
+                    audioEl.muted = true;
+                }
+                if (ytPlayer && isYtReady && ytPlayer.pauseVideo) {
+                    try { ytPlayer.pauseVideo(); } catch (e) {}
+                }
+
+                if (currentVideoType === 'youtube') {
+                    if (heroYtPlayer && isHeroYtReady) {
+                        try {
+                            heroYtPlayer.setVolume(100);
+                            if (isAudioMuted || !introDismissed) heroYtPlayer.mute();
+                            else heroYtPlayer.unMute();
+                        } catch (e) {}
+                    }
+                } else if (videoEl) {
+                    videoEl.volume = 1;
+                    videoEl.muted = !introDismissed || isAudioMuted;
+                }
+            }
+
+            // Cấu hình loop đồng bộ khi ghép video + nhạc riêng
+            if (videoEl && audioEl) {
+                if (shouldLoopSyncHtml5()) {
+                    videoEl.loop = false;
+                    audioEl.loop = false;
+                } else {
+                    videoEl.loop = true;
+                    audioEl.loop = true;
+                }
+            }
+
+            isAudioPlaying = introDismissed && !isAudioMuted;
+            updateSoundButtonUI();
+        }
+
         function toggleAudio(manualClick = false) {
-            if (manualClick) userHasPausedManually = isAudioPlaying;
-            if (isAudioPlaying) pauseAudio();
-            else { userHasPausedManually = false; playAudio(); }
+            isAudioMuted = !isAudioMuted;
+            applyAudioPriorityAndSyncState();
+            if (introDismissed && !isAudioMuted) {
+                const videoEl = document.getElementById('mainHeroVideo');
+                const audioEl = document.getElementById('mainAudioPlayer');
+                if (currentVideoType === 'html5' && videoEl && videoEl.paused) {
+                    videoEl.play().catch(() => {});
+                } else if (currentVideoType === 'youtube' && heroYtPlayer && isHeroYtReady && heroYtPlayer.playVideo) {
+                    try { heroYtPlayer.playVideo(); } catch (e) {}
+                }
+                if (hasCustomAudio) {
+                    if (currentAudioType === 'html5' && audioEl && audioEl.src && audioEl.paused) {
+                        if (customAudioConfig.syncWithVideo && videoEl && videoEl.readyState >= 1 && audioEl.readyState >= 1 && (!audioEl.duration || videoEl.currentTime < audioEl.duration)) {
+                            try { audioEl.currentTime = videoEl.currentTime; } catch (e) {}
+                        }
+                        audioEl.play().catch(() => {});
+                    } else if (currentAudioType === 'youtube' && ytPlayer && isYtReady && ytPlayer.playVideo) {
+                        try { ytPlayer.playVideo(); } catch (e) {}
+                    }
+                }
+            }
         }
 
         function playAudio() {
-            shouldPlayAudioWhenReady = true;
-            if (userHasPausedManually) return;
-            const btn = document.getElementById('soundToggleBtn');
+            isAudioMuted = false;
+            applyAudioPriorityAndSyncState();
+            if (!introDismissed) return;
             const audioEl = document.getElementById('mainAudioPlayer');
-
-            if (currentAudioType === 'youtube') {
-                if (ytPlayer && isYtReady && ytPlayer.playVideo) {
-                    try { ytPlayer.unMute(); ytPlayer.playVideo(); isAudioPlaying = true; btn.classList.add('playing'); } catch(e) {}
+            if (hasCustomAudio) {
+                if (currentAudioType === 'youtube') {
+                    if (ytPlayer && isYtReady && ytPlayer.playVideo) {
+                        try { ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); } catch (e) {}
+                    }
+                } else if (audioEl && audioEl.src) {
+                    audioEl.volume = 1;
+                    audioEl.muted = false;
+                    if (audioEl.paused) audioEl.play().catch(() => {});
                 }
-            } else if (audioEl && audioEl.src) {
-                audioEl.play().then(() => { isAudioPlaying = true; btn.classList.add('playing'); }).catch(() => {});
             }
         }
 
         function pauseAudio() {
-            const btn = document.getElementById('soundToggleBtn');
+            isAudioMuted = true;
+            applyAudioPriorityAndSyncState();
+        }
+
+        function clearAudioRuntimeState() {
+            hasCustomAudio = false;
+            currentAudioSrc = '';
+            customAudioConfig = { url: '', syncWithVideo: true };
+            currentAudioType = 'html5';
+            localStorage.removeItem('ethera_cached_audio_cfg');
+            localStorage.removeItem('ethera_cached_audio_src');
             const audioEl = document.getElementById('mainAudioPlayer');
-            if (currentAudioType === 'youtube' && ytPlayer && ytPlayer.pauseVideo) {
-                try { ytPlayer.pauseVideo(); } catch(e){}
-            } else if (audioEl) {
+            if (audioEl) {
                 audioEl.pause();
+                audioEl.removeAttribute('src');
+                audioEl.load();
             }
-            isAudioPlaying = false;
-            btn.classList.remove('playing');
+            if (ytPlayer && ytPlayer.destroy) {
+                try { ytPlayer.destroy(); } catch (e) {}
+                ytPlayer = null;
+                isYtReady = false;
+            }
+            applyAudioPriorityAndSyncState();
         }
 
         function setAudioSource(sourceData) {
-            if (!sourceData) return;
-            currentAudioSrc = (typeof sourceData === 'object' && sourceData.url) ? sourceData.url : (typeof sourceData === 'string' ? sourceData : '');
-            if (!currentAudioSrc) return;
-            localStorage.setItem('ethera_cached_audio_src', currentAudioSrc);
+            if (!sourceData) {
+                clearAudioRuntimeState();
+                return;
+            }
+            const rawSrc = (typeof sourceData === 'object' && sourceData.url) ? sourceData.url : (typeof sourceData === 'string' ? sourceData : '');
+            const safeSrc = sanitizeSafeUrl(rawSrc, { allowDataMedia: true });
+            if (!safeSrc) {
+                clearAudioRuntimeState();
+                return;
+            }
+
+            const syncFlag = (typeof sourceData === 'object' && sourceData.syncWithVideo !== undefined)
+                ? Boolean(sourceData.syncWithVideo)
+                : true;
+
+            // Tránh load lại trùng nguồn gây giật tiếng khi syncDatabase chạy
+            if (hasCustomAudio && safeSrc === currentAudioSrc) {
+                customAudioConfig.syncWithVideo = syncFlag;
+                applyAudioPriorityAndSyncState();
+                return;
+            }
+
+            hasCustomAudio = true;
+            currentAudioSrc = safeSrc;
+            customAudioConfig = { url: safeSrc, syncWithVideo: syncFlag };
+
+            if (!safeSrc.startsWith('data:') && safeSrc.length < 2048) {
+                try {
+                    localStorage.setItem('ethera_cached_audio_cfg', JSON.stringify(customAudioConfig));
+                } catch (e) {}
+            } else {
+                localStorage.removeItem('ethera_cached_audio_cfg');
+            }
 
             const ytId = extractYouTubeId(currentAudioSrc);
             const audioEl = document.getElementById('mainAudioPlayer');
@@ -1527,65 +2210,147 @@
                 createYTPlayerInstance(ytId);
             } else {
                 currentAudioType = 'html5';
-                if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch(e){} isYtReady = false; }
+                if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; isYtReady = false; }
                 if (audioEl) {
-                    audioEl.src = currentAudioSrc; audioEl.load();
-                    if (shouldPlayAudioWhenReady && !userHasPausedManually && introDismissed) playAudio();
+                    audioEl.src = currentAudioSrc;
+                    audioEl.preload = 'auto';
+                    audioEl.volume = 1;
+                    audioEl.load();
+                    if (introDismissed) {
+                        const videoEl = document.getElementById('mainHeroVideo');
+                        if (syncFlag && videoEl && currentVideoType === 'html5' && videoEl.readyState >= 1) {
+                            audioEl.addEventListener('loadedmetadata', () => {
+                                if (introDismissed && hasCustomAudio && customAudioConfig.syncWithVideo && videoEl.readyState >= 1) {
+                                    try {
+                                        if (!audioEl.duration || videoEl.currentTime < audioEl.duration) {
+                                            audioEl.currentTime = videoEl.currentTime;
+                                        }
+                                    } catch (e) {}
+                                }
+                            }, { once: true });
+                        }
+                        audioEl.play().catch(() => {});
+                    }
                 }
             }
+            applyAudioPriorityAndSyncState();
         }
 
         function createYTPlayerInstance(ytId) {
-            if (!window.YT || !window.YT.Player) {
-                window.onYouTubeIframeAPIReady = () => createYTPlayerInstance(ytId);
-                return;
-            }
-            const box = document.getElementById('ytAudioPlayerBox');
-            if (!box) return;
-            box.innerHTML = '<div id="ytPlayerTarget"></div>';
+            ensureYtApiReady(() => {
+                if (currentAudioType !== 'youtube' || !hasCustomAudio) return;
+                const box = document.getElementById('ytAudioPlayerBox');
+                if (!box) return;
+                if (ytPlayer && ytPlayer.destroy) {
+                    try { ytPlayer.destroy(); } catch (e) {}
+                }
+                ytPlayer = null;
+                isYtReady = false;
+                box.innerHTML = '<div id="ytPlayerTarget"></div>';
 
-            try {
-                ytPlayer = new YT.Player('ytPlayerTarget', {
-                    height: '1', width: '1', videoId: ytId,
-                    playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: ytId, playsinline: 1, rel: 0 },
-                    events: {
-                        onReady: (event) => {
-                            isYtReady = true;
-                            if (shouldPlayAudioWhenReady && !userHasPausedManually && introDismissed) {
-                                event.target.unMute(); event.target.playVideo(); isAudioPlaying = true;
-                                document.getElementById('soundToggleBtn').classList.add('playing');
-                            }
-                        },
-                        onStateChange: (event) => {
-                            if (event.data === YT.PlayerState.PLAYING) {
-                                isAudioPlaying = true; document.getElementById('soundToggleBtn').classList.add('playing');
-                            } else if (event.data === YT.PlayerState.PAUSED) {
-                                isAudioPlaying = false; document.getElementById('soundToggleBtn').classList.remove('playing');
-                            } else if (event.data === YT.PlayerState.ENDED) {
-                                event.target.playVideo();
+                try {
+                    ytPlayer = new YT.Player('ytPlayerTarget', {
+                        height: '1', width: '1', videoId: ytId,
+                        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: ytId, playsinline: 1, rel: 0 },
+                        events: {
+                            onReady: (event) => {
+                                isYtReady = true;
+                                event.target.setVolume(100);
+                                if (isAudioMuted) event.target.mute();
+                                else event.target.unMute();
+                                if (introDismissed) {
+                                    const videoEl = document.getElementById('mainHeroVideo');
+                                    if (customAudioConfig.syncWithVideo && currentVideoType === 'html5' && videoEl && videoEl.readyState >= 1) {
+                                        try { event.target.seekTo(videoEl.currentTime, true); } catch (e) {}
+                                    }
+                                    event.target.playVideo();
+                                } else {
+                                    try { event.target.pauseVideo(); } catch (e) {}
+                                }
+                                applyAudioPriorityAndSyncState();
+                            },
+                            onStateChange: (event) => {
+                                if (event.data === YT.PlayerState.PLAYING && introDismissed && customAudioConfig.syncWithVideo && currentVideoType === 'html5') {
+                                    const videoEl = document.getElementById('mainHeroVideo');
+                                    if (videoEl && !videoEl.paused) {
+                                        const ytTime = Number(event.target.getCurrentTime ? event.target.getCurrentTime() : 0);
+                                        if (Math.abs(ytTime - videoEl.currentTime) > 0.35) {
+                                            try { event.target.seekTo(videoEl.currentTime, true); } catch (e) {}
+                                        }
+                                    }
+                                } else if (event.data === YT.PlayerState.ENDED && introDismissed) {
+                                    if (!customAudioConfig.syncWithVideo || currentVideoType !== 'html5') {
+                                        try { event.target.seekTo(0, true); event.target.playVideo(); } catch (e) {}
+                                    }
+                                }
                             }
                         }
-                    }
-                });
-            } catch(e) {
-                console.warn("YT Player:", e);
-            }
+                    });
+                } catch (e) {
+                    console.warn("YT Player:", e);
+                }
+            });
         }
 
         function handleEnterAtelier(e) {
-            e.stopPropagation();
+            if (e && e.stopPropagation) e.stopPropagation();
             introDismissed = true;
+            isAudioMuted = false;
             if (introAnimId) cancelAnimationFrame(introAnimId);
             document.getElementById('intro-loader').classList.add('fade-out');
             window.scrollTo(0, 0);
-            startHeroVideoOnEnter();
-            userHasPausedManually = false;
-            playAudio();
+
+            const videoEl = document.getElementById('mainHeroVideo');
+            const audioEl = document.getElementById('mainAudioPlayer');
+
+            // Thiết lập ưu tiên & âm lượng 100% trước khi gọi .play() đồng bộ trong sự kiện click
+            applyAudioPriorityAndSyncState();
+
+            if (currentVideoType === 'html5' && videoEl) {
+                if (videoEl.readyState >= 1) {
+                    try { videoEl.currentTime = 0; } catch (err) {}
+                }
+                videoEl.play().catch(() => {
+                    videoEl.muted = true;
+                    videoEl.play().catch(() => {});
+                });
+            } else if (currentVideoType === 'youtube' && heroYtPlayer && isHeroYtReady) {
+                try {
+                    heroYtPlayer.seekTo(0, true);
+                    heroYtPlayer.playVideo();
+                } catch (err) {}
+            }
+
+            if (hasCustomAudio) {
+                if (currentAudioType === 'html5' && audioEl && audioEl.src) {
+                    audioEl.volume = 1;
+                    audioEl.muted = false;
+                    if (audioEl.readyState >= 1) {
+                        try { audioEl.currentTime = 0; } catch (err) {}
+                    }
+                    audioEl.play().catch(() => {});
+                } else if (currentAudioType === 'youtube' && ytPlayer && isYtReady) {
+                    try {
+                        ytPlayer.setVolume(100);
+                        ytPlayer.unMute();
+                        ytPlayer.seekTo(0, true);
+                        ytPlayer.playVideo();
+                    } catch (err) {}
+                }
+            }
+            updateSoundButtonUI();
+            tryOpenPendingDeepLinkBot();
         }
 
         function startHeroVideoOnEnter() {
             const vid = document.getElementById('mainHeroVideo');
-            if (vid && vid.style.display !== 'none') { vid.muted = true; vid.play().catch(() => {}); }
+            if (currentVideoType === 'html5' && vid && vid.style.display !== 'none') {
+                applyAudioPriorityAndSyncState();
+                if (vid.paused) vid.play().catch(() => {});
+            } else if (currentVideoType === 'youtube' && heroYtPlayer && isHeroYtReady) {
+                applyAudioPriorityAndSyncState();
+                try { heroYtPlayer.playVideo(); } catch (e) {}
+            }
         }
 
         function triggerSparkleBurst(x, y) {
@@ -1607,31 +2372,44 @@
         }
 
         function handlePointerSparkle(e) {
-            if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(e.target.tagName)) return;
+            if (e.target && e.target.closest && e.target.closest('input, textarea, select, button, a')) return;
             const x = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
             const y = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
             if (x && y) triggerSparkleBurst(x, y);
         }
 
-        window.addEventListener('click', handlePointerSparkle);
-        window.addEventListener('touchstart', (e) => {
-            if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(e.target.tagName)) return;
-            const t = e.touches[0];
-            if (t) triggerSparkleBurst(t.clientX, t.clientY);
-        }, { passive: true });
+        window.addEventListener('pointerdown', handlePointerSparkle, { passive: true });
 
         function syncDatabase() {
-            if (!db) return;
+            if (!db) {
+                rosterLoaded = true;
+                rosterLoadError = true;
+                renderBots();
+                return;
+            }
             db.ref('roster').on('value', (snapshot) => {
+                rosterLoaded = true;
+                rosterLoadError = false;
                 const data = snapshot.val();
-                bots = data ? Object.values(data) : [];
+                bots = data ? Object.entries(data).map(([fbKey, val]) => {
+                    if (!val || typeof val !== 'object') return null;
+                    return { ...val, id: val.id !== undefined ? val.id : fbKey, _fbKey: fbKey };
+                }).filter(Boolean) : [];
+                renderBots();
+                if (typeof tryOpenPendingDeepLinkBot === 'function') tryOpenPendingDeepLinkBot();
+            }, (err) => {
+                console.warn('Firebase roster read error:', err);
+                rosterLoaded = true;
+                rosterLoadError = true;
                 renderBots();
             });
 
             db.ref('forum').on('value', (snapshot) => {
                 const data = snapshot.val();
-                globalThreads = data ? Object.values(data) : [];
+                globalThreads = data ? attachCommentPaths(data, 'forum', 'forum') : [];
                 renderGlobalForum();
+            }, (err) => {
+                console.warn('Firebase forum read error:', err);
             });
 
             db.ref('custom_video').on('value', (snapshot) => {
@@ -1640,16 +2418,18 @@
             });
 
             db.ref('custom_audio').on('value', (snapshot) => {
-                const audioData = snapshot.val();
-                if (audioData) setAudioSource(audioData);
+                setAudioSource(snapshot.val());
             });
 
             db.ref('contact_links').on('value', (snapshot) => {
                 const links = snapshot.val();
-                if (links) {
-                    if (links.fb) document.getElementById('linkFb').href = links.fb;
-                    if (links.ig) document.getElementById('linkIg').href = links.ig;
-                    if (links.doki) document.getElementById('linkDoki').href = links.doki;
+                if (links && typeof links === 'object') {
+                    const safeFb = sanitizeSafeUrl(links.fb);
+                    const safeIg = sanitizeSafeUrl(links.ig);
+                    const safeDoki = sanitizeSafeUrl(links.doki);
+                    if (safeFb) document.getElementById('linkFb').href = safeFb;
+                    if (safeIg) document.getElementById('linkIg').href = safeIg;
+                    if (safeDoki) document.getElementById('linkDoki').href = safeDoki;
                 }
             });
 
@@ -1657,7 +2437,7 @@
                 const savedTexts = snapshot.val() || {};
                 document.querySelectorAll('[data-cms]').forEach(el => {
                     const key = el.getAttribute('data-cms');
-                    if (savedTexts[key]) el.innerHTML = autoLinkUrls(savedTexts[key]);
+                    if (savedTexts[key]) el.innerHTML = autoLinkRichHtml(savedTexts[key]);
                 });
             });
 
@@ -1731,9 +2511,16 @@
         }
 
         function saveContactLinks() {
-            const fb = document.getElementById('inputLinkFb').value.trim() || 'https://facebook.com';
-            const ig = document.getElementById('inputLinkIg').value.trim() || 'https://instagram.com';
-            const doki = document.getElementById('inputLinkDoki').value.trim() || 'https://dokichat.com';
+            const rawFb = document.getElementById('inputLinkFb').value.trim() || 'https://facebook.com';
+            const rawIg = document.getElementById('inputLinkIg').value.trim() || 'https://instagram.com';
+            const rawDoki = document.getElementById('inputLinkDoki').value.trim() || 'https://dokichat.com';
+            const fb = sanitizeSafeUrl(rawFb);
+            const ig = sanitizeSafeUrl(rawIg);
+            const doki = sanitizeSafeUrl(rawDoki);
+            if (!fb || !ig || !doki) {
+                alert("Có link liên hệ không hợp lệ (chỉ chấp nhận http://, https:// hoặc đường dẫn hợp lệ).");
+                return;
+            }
             if (db) db.ref('contact_links').set({ fb, ig, doki });
             closeModal('adminContactModal');
             alert("✓ Đã cập nhật link liên hệ trong Menu thành công!");
@@ -1753,43 +2540,139 @@
 
         function setBackgroundVideoSource(urlData) {
             if (!urlData) return;
-            let url = (typeof urlData === 'object' && urlData.url) ? urlData.url : (typeof urlData === 'string' ? urlData : '');
+            const rawUrl = (typeof urlData === 'object' && urlData.url) ? urlData.url : (typeof urlData === 'string' ? urlData : '');
+            const url = sanitizeSafeUrl(rawUrl, { allowDataMedia: true });
             if (!url) return;
-            url = url.trim();
             if (url.includes('catbox.moe/dxm8ui.mp4')) return;
+            if (url === currentVideoUrl) {
+                applyAudioPriorityAndSyncState();
+                return;
+            }
+            currentVideoUrl = url;
 
             const videoEl = document.getElementById('mainHeroVideo');
-            const iframeEl = document.getElementById('mainHeroIframe');
+            const iframeBox = document.getElementById('mainHeroIframeBox');
             const sourceEl = document.getElementById('mainVideoSource');
             const ytId = extractYouTubeId(url);
             const ttId = extractTikTokId(url);
 
             if (ytId) {
-                videoEl.style.display = 'none'; try { videoEl.pause(); } catch(e){}
-                iframeEl.style.display = 'block';
-                const embedSrc = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=${introDismissed ? 1 : 0}&mute=1&loop=1&playlist=${ytId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
-                if (iframeEl.src !== embedSrc) iframeEl.src = embedSrc;
+                currentVideoType = 'youtube';
+                if (videoEl) { videoEl.style.display = 'none'; try { videoEl.pause(); } catch (e) {} }
+                if (iframeBox) {
+                    iframeBox.style.display = 'block';
+                    iframeBox.innerHTML = '<div id="mainHeroYtTarget"></div>';
+                }
+                ensureYtApiReady(() => {
+                    if (currentVideoType !== 'youtube' || currentVideoUrl !== url) return;
+                    if (heroYtPlayer && heroYtPlayer.destroy) {
+                        try { heroYtPlayer.destroy(); } catch (e) {}
+                    }
+                    heroYtPlayer = null;
+                    isHeroYtReady = false;
+                    try {
+                        heroYtPlayer = new YT.Player('mainHeroYtTarget', {
+                            host: 'https://www.youtube-nocookie.com',
+                            videoId: ytId,
+                            playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, loop: 1, playlist: ytId, playsinline: 1, rel: 0, modestbranding: 1 },
+                            events: {
+                                onReady: (ev) => {
+                                    isHeroYtReady = true;
+                                    applyAudioPriorityAndSyncState();
+                                    if (introDismissed) {
+                                        try { ev.target.seekTo(0, true); ev.target.playVideo(); } catch (e) {}
+                                    } else {
+                                        try { ev.target.pauseVideo(); } catch (e) {}
+                                    }
+                                },
+                                onStateChange: (ev) => {
+                                    if (ev.data === YT.PlayerState.ENDED && introDismissed) {
+                                        try { ev.target.seekTo(0, true); ev.target.playVideo(); } catch (e) {}
+                                    }
+                                }
+                            }
+                        });
+                    } catch (e) {
+                        console.warn('Hero YT Player:', e);
+                    }
+                });
             } else if (ttId) {
-                videoEl.style.display = 'none'; try { videoEl.pause(); } catch(e){}
-                iframeEl.style.display = 'block';
-                iframeEl.src = `https://www.tiktok.com/embed/v2/${ttId}`;
+                currentVideoType = 'tiktok';
+                if (heroYtPlayer && heroYtPlayer.destroy) { try { heroYtPlayer.destroy(); } catch (e) {} heroYtPlayer = null; isHeroYtReady = false; }
+                if (videoEl) { videoEl.style.display = 'none'; try { videoEl.pause(); } catch (e) {} }
+                if (iframeBox) {
+                    iframeBox.style.display = 'block';
+                    iframeBox.innerHTML = `<iframe src="https://www.tiktok.com/embed/v2/${escapeAttr(ttId)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+                }
+                applyAudioPriorityAndSyncState();
             } else {
-                iframeEl.style.display = 'none'; iframeEl.src = '';
-                videoEl.style.display = 'block';
-                if (videoEl.src !== url) { videoEl.src = url; if (sourceEl) sourceEl.src = url; videoEl.load(); }
-                videoEl.muted = true;
-                if (introDismissed) videoEl.play().catch(()=>{});
+                currentVideoType = 'html5';
+                if (heroYtPlayer && heroYtPlayer.destroy) { try { heroYtPlayer.destroy(); } catch (e) {} heroYtPlayer = null; isHeroYtReady = false; }
+                if (iframeBox) { iframeBox.style.display = 'none'; iframeBox.innerHTML = '<div id="mainHeroYtTarget"></div>'; }
+                if (videoEl) {
+                    videoEl.style.display = 'block';
+                    if (videoEl.getAttribute('src') !== url) {
+                        videoEl.src = url;
+                        if (sourceEl) sourceEl.src = url;
+                        videoEl.load();
+                    }
+                    applyAudioPriorityAndSyncState();
+                    if (introDismissed) videoEl.play().catch(() => {});
+                    else videoEl.pause();
+                }
             }
         }
 
         function initBackgroundVideo() {
             const videoEl = document.getElementById('mainHeroVideo');
+            const audioEl = document.getElementById('mainAudioPlayer');
             if (videoEl) {
-                videoEl.muted = true; videoEl.defaultMuted = true; videoEl.playsInline = true; videoEl.pause();
+                currentVideoUrl = videoEl.getAttribute('src') || '';
+                currentVideoType = 'html5';
+                videoEl.muted = true;
+                videoEl.defaultMuted = true;
+                videoEl.playsInline = true;
+                videoEl.pause();
+
+                // Đồng bộ vòng lặp video & nhạc khi dùng chế độ sync
+                videoEl.addEventListener('ended', () => {
+                    if (!introDismissed) return;
+                    if (shouldLoopSyncHtml5() && audioEl && audioEl.src) {
+                        try { videoEl.currentTime = 0; } catch (e) {}
+                        if (audioEl.readyState >= 1) {
+                            try { audioEl.currentTime = 0; } catch (e) {}
+                        }
+                        videoEl.play().catch(() => {});
+                        audioEl.play().catch(() => {});
+                    } else if (hasCustomAudio && customAudioConfig.syncWithVideo && currentVideoType === 'html5' && currentAudioType === 'youtube' && ytPlayer && isYtReady) {
+                        try { videoEl.currentTime = 0; ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e) {}
+                        videoEl.play().catch(() => {});
+                    }
+                });
+
+                // Hiệu chỉnh trôi nhịp nhẹ nếu video & nhạc cùng độ dài bị lệch > 0.25s
+                videoEl.addEventListener('timeupdate', () => {
+                    if (!introDismissed || !shouldLoopSyncHtml5() || !audioEl) return;
+                    const now = Date.now();
+                    if (now - lastSyncDriftCheck < 1000) return;
+                    lastSyncDriftCheck = now;
+                    if (!videoEl.paused && !audioEl.paused && audioEl.duration && videoEl.duration && Math.abs(videoEl.duration - audioEl.duration) < 1.5) {
+                        if (Math.abs(audioEl.currentTime - videoEl.currentTime) > 0.25 && videoEl.currentTime < audioEl.duration - 0.3) {
+                            try { audioEl.currentTime = videoEl.currentTime; } catch (e) {}
+                        }
+                    }
+                });
+
                 document.addEventListener('visibilitychange', () => {
                     if (!document.hidden && introDismissed) {
                         startHeroVideoOnEnter();
-                        if (isAudioPlaying && !userHasPausedManually) playAudio();
+                        if (hasCustomAudio && !isAudioMuted) {
+                            if (currentAudioType === 'html5' && audioEl && audioEl.src && audioEl.paused) {
+                                audioEl.play().catch(() => {});
+                            } else if (currentAudioType === 'youtube' && ytPlayer && isYtReady && ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== 1) {
+                                try { ytPlayer.playVideo(); } catch (e) {}
+                            }
+                        }
                     }
                 });
             }
@@ -1802,10 +2685,10 @@
             let w = canvas.width = window.innerWidth;
             let h = canvas.height = window.innerHeight;
             const particles = [];
-            for (let i = 0; i < 60; i++) {
+            for (let i = 0; i < 45; i++) {
                 particles.push({
-                    x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.6,
-                    speed: Math.random() * 0.4 + 0.1, alpha: Math.random() * 0.8 + 0.2,
+                    x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.7,
+                    speed: Math.random() * 0.4 + 0.12, alpha: Math.random() * 0.75 + 0.25,
                     color: i % 3 === 0 ? '#ff4d6d' : (i % 2 === 0 ? '#fca5a5' : '#ffffff')
                 });
             }
@@ -1814,8 +2697,7 @@
                 ctx.clearRect(0, 0, w, h);
                 particles.forEach(p => {
                     ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.shadowBlur = p.r * 4;
-                    ctx.shadowColor = p.color; ctx.fill();
+                    ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.fill();
                     p.y -= p.speed;
                     if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
                 });
@@ -1830,10 +2712,17 @@
 
         window.addEventListener('load', () => {
             initIntroCanvas();
-            const cachedAudio = localStorage.getItem('ethera_cached_audio_src');
-            if (cachedAudio) setAudioSource(cachedAudio);
-            syncDatabase();
+            try {
+                const cachedCfgRaw = localStorage.getItem('ethera_cached_audio_cfg');
+                if (cachedCfgRaw) {
+                    const parsed = JSON.parse(cachedCfgRaw);
+                    if (parsed && parsed.url) setAudioSource(parsed);
+                }
+            } catch (e) {}
             initBackgroundVideo();
+            parseInitialDeepLinkBot();
+            renderBots();
+            syncDatabase();
 
             let percent = 0;
             const counterEl = document.getElementById('introPercent');
@@ -1878,9 +2767,13 @@
         const botSearchInput = document.getElementById('botSearch');
         botSearchInput.addEventListener('input', (e) => {
             if (e.target.value.trim() === '050407') {
+                clearTimeout(searchDebounceTimer);
                 activateAdminMode(); e.target.value = ''; return;
             }
-            onFilterOrSortChanged();
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                onFilterOrSortChanged();
+            }, 150);
         });
 
         function onFilterOrSortChanged() {
@@ -1888,8 +2781,19 @@
             renderBots();
         }
 
+        function syncAdminStripPosition() {
+            const strip = document.getElementById('admin-strip');
+            const header = document.querySelector('header');
+            if (!strip || !header) return;
+            strip.style.top = header.offsetHeight + 'px';
+        }
+        window.addEventListener('resize', () => {
+            if (typeof isAdmin !== 'undefined' && isAdmin) syncAdminStripPosition();
+        });
+
         function activateAdminMode() {
             isAdmin = true;
+            syncAdminStripPosition();
             document.getElementById('admin-strip').classList.add('open');
             const guideToolbar = document.getElementById('guideAdminToolbar');
             if (guideToolbar) guideToolbar.classList.add('open');
@@ -1940,26 +2844,36 @@
                 db.ref('forum').once('value', (snap) => {
                     const data = snap.val();
                     if (data) {
-                        const list = Object.values(data);
-                        updateAuthorRecursively(list, newName);
-                        const obj = {}; list.forEach(i => obj[i.id] = i);
-                        db.ref('forum').set(obj);
+                        const updates = {};
+                        collectAdminAuthorUpdates(data, '', updates);
+                        if (Object.keys(updates).length > 0) db.ref('forum').update(updates);
                     }
                 });
                 db.ref('char_comments').once('value', (snap) => {
                     const allCharComments = snap.val();
                     if (allCharComments) {
-                        Object.keys(allCharComments).forEach(botId => {
-                            const commentsObj = allCharComments[botId];
-                            const list = Object.values(commentsObj);
-                            updateAuthorRecursively(list, newName);
-                            const updatedObj = {}; list.forEach(i => updatedObj[i.id] = i);
-                            db.ref('char_comments/' + botId).set(updatedObj);
+                        Object.entries(allCharComments).forEach(([botId, commentsObj]) => {
+                            if (!commentsObj || typeof commentsObj !== 'object') return;
+                            const botUpdates = {};
+                            collectAdminAuthorUpdates(commentsObj, '', botUpdates);
+                            if (Object.keys(botUpdates).length > 0) db.ref('char_comments/' + botId).update(botUpdates);
                         });
                     }
                 });
             }
             alert(`✓ Đã đổi tên Admin thành "${newName}" và cập nhật toàn bộ tin nhắn!`);
+        }
+
+        function collectAdminAuthorUpdates(nodeMap, basePath, updates) {
+            if (!nodeMap || typeof nodeMap !== 'object') return;
+            Object.entries(nodeMap).forEach(([key, item]) => {
+                if (!item || typeof item !== 'object') return;
+                const itemPath = basePath ? `${basePath}/${key}` : key;
+                if (item.isAdmin) updates[`${itemPath}/author`] = adminCustomName;
+                if (item.replies && typeof item.replies === 'object') {
+                    collectAdminAuthorUpdates(item.replies, `${itemPath}/replies`, updates);
+                }
+            });
         }
 
         function updateAuthorRecursively(list, newName) {
@@ -1974,24 +2888,34 @@
 
         function openVideoManagerModal() {
             const videoEl = document.getElementById('mainHeroVideo');
-            document.getElementById('inputVideoUrl').value = videoEl ? videoEl.src : '';
+            document.getElementById('inputVideoUrl').value = currentVideoUrl || (videoEl ? videoEl.src : '');
+            document.getElementById('inputVideoFile').value = '';
             openModalById('adminVideoModal');
         }
 
         async function applyCustomVideo() {
-            const urlInput = document.getElementById('inputVideoUrl').value.trim();
+            const rawUrlInput = document.getElementById('inputVideoUrl').value.trim();
             const fileInput = document.getElementById('inputVideoFile');
 
             if (fileInput.files && fileInput.files[0]) {
                 const file = fileInput.files[0];
+                if (file.size > 4 * 1024 * 1024) {
+                    alert("File video nặng hơn 4MB sẽ dễ gây lag/quá tải Firebase. Khuyên bạn up lên host .mp4 (như Videotourl/Catbox) rồi dán link vào ô trên!");
+                    return;
+                }
                 const base64Data = await readFileAsBase64(file);
                 setBackgroundVideoSource(base64Data);
                 if (db) db.ref('custom_video').set(base64Data);
                 closeModal('adminVideoModal');
                 alert("✓ Đã tải và lưu video từ thiết bị lên Cloud Database!");
-            } else if (urlInput) {
-                setBackgroundVideoSource(urlInput);
-                if (db) db.ref('custom_video').set(urlInput);
+            } else if (rawUrlInput) {
+                const safeUrl = sanitizeSafeUrl(rawUrlInput, { allowDataMedia: true });
+                if (!safeUrl) {
+                    alert("Link video không hợp lệ.");
+                    return;
+                }
+                setBackgroundVideoSource(safeUrl);
+                if (db) db.ref('custom_video').set(safeUrl);
                 closeModal('adminVideoModal');
                 alert("✓ Đã lưu link video nền lên Cloud Database!");
             } else {
@@ -2000,23 +2924,32 @@
         }
 
         function openAudioManagerModal() {
-            document.getElementById('inputAudioUrl').value = currentAudioSrc || '';
+            document.getElementById('inputAudioUrl').value = (hasCustomAudio && !currentAudioSrc.startsWith('data:')) ? currentAudioSrc : '';
             document.getElementById('inputAudioFile').value = '';
             document.getElementById('inputExtractVideoFile').value = '';
+            const syncBox = document.getElementById('inputAudioSyncWithVideo');
+            if (syncBox) syncBox.checked = customAudioConfig.syncWithVideo !== false;
             openModalById('adminAudioModal');
         }
 
         async function applyCustomAudio() {
-            const urlInput = document.getElementById('inputAudioUrl').value.trim();
+            const rawUrlInput = document.getElementById('inputAudioUrl').value.trim();
             const audioFileInput = document.getElementById('inputAudioFile');
             const extractVidFileInput = document.getElementById('inputExtractVideoFile');
+            const syncCheckbox = document.getElementById('inputAudioSyncWithVideo');
+            const syncWithVideo = syncCheckbox ? syncCheckbox.checked : true;
 
             if (audioFileInput.files && audioFileInput.files[0]) {
                 const file = audioFileInput.files[0];
+                if (file.size > 4 * 1024 * 1024) {
+                    alert("File âm thanh nặng hơn 4MB sẽ dễ gây giật. Hãy nén nhẹ hoặc dán link .mp3/.m4a trực tiếp vào ô 1!");
+                    return;
+                }
                 try {
                     const base64Audio = await readFileAsBase64(file);
-                    setAudioSource({ url: base64Audio });
-                    if (db) db.ref('custom_audio').set({ url: base64Audio });
+                    const payload = { url: base64Audio, syncWithVideo };
+                    setAudioSource(payload);
+                    if (db) db.ref('custom_audio').set(payload);
                     closeModal('adminAudioModal');
                     alert("✓ Đã lưu và áp dụng file nhạc từ máy lên Cloud Database thành công!");
                     return;
@@ -2028,13 +2961,17 @@
 
             if (extractVidFileInput.files && extractVidFileInput.files[0]) {
                 const vidFile = extractVidFileInput.files[0];
-                alert("Đang giải nén và nạp âm thanh từ Video, vui lòng đợi vài giây...");
+                if (vidFile.size > 4 * 1024 * 1024) {
+                    alert("Video nặng hơn 4MB sẽ gây giật nhạc nếu lưu trực tiếp. Hãy tách file MP3/M4A hoặc dùng link .mp4 trực tiếp!");
+                    return;
+                }
                 try {
                     const audioBase64 = await readFileAsBase64(vidFile);
-                    setAudioSource({ url: audioBase64 });
-                    if (db) db.ref('custom_audio').set({ url: audioBase64 });
+                    const payload = { url: audioBase64, syncWithVideo };
+                    setAudioSource(payload);
+                    if (db) db.ref('custom_audio').set(payload);
                     closeModal('adminAudioModal');
-                    alert("✓ Đã trích xuất thành công âm thanh từ Video làm nhạc nền!");
+                    alert("✓ Đã nạp âm thanh từ Video làm nhạc nền (Video nền sẽ tự tắt tiếng)!");
                     return;
                 } catch(err) {
                     alert("Lỗi khi xử lý file video: " + err);
@@ -2042,14 +2979,32 @@
                 }
             }
 
-            if (urlInput) {
-                setAudioSource({ url: urlInput });
-                if (db) db.ref('custom_audio').set({ url: urlInput });
+            if (rawUrlInput) {
+                if (extractTikTokId(rawUrlInput)) {
+                    alert("Link trang TikTok không hỗ trợ phát trực tiếp làm nhạc nền trên web tĩnh. Theo phương án A, bạn hãy tải file .mp3/.m4a/.mp4 về rồi dán link trực tiếp hoặc chọn file ở mục 2/3!");
+                    return;
+                }
+                const safeUrl = sanitizeSafeUrl(rawUrlInput, { allowDataMedia: true });
+                if (!safeUrl) {
+                    alert("Link nhạc không hợp lệ.");
+                    return;
+                }
+                const payload = { url: safeUrl, syncWithVideo };
+                setAudioSource(payload);
+                if (db) db.ref('custom_audio').set(payload);
                 closeModal('adminAudioModal');
                 alert("✓ Đã lưu nhạc nền lên Cloud Database!");
                 return;
             }
-            alert("Vui lòng chọn file nhạc (MP3/WAV/M4A), dán link hoặc chọn file video cần trích xuất.");
+            alert("Vui lòng dán link nhạc (.mp3/.m4a/.mp4/YouTube), chọn file âm thanh, hoặc bấm Gỡ nhạc để dùng tiếng gốc của Video.");
+        }
+
+        function clearCustomAudio() {
+            clearAudioRuntimeState();
+            if (db) db.ref('custom_audio').remove();
+            document.getElementById('inputAudioUrl').value = '';
+            closeModal('adminAudioModal');
+            alert("✓ Đã gỡ nhạc riêng! Hệ thống sẽ tự phát tiếng gốc của Video nền.");
         }
 
         function renderTagTray() {
@@ -2151,15 +3106,16 @@
         }
 
         function confirmNSFW(isAdult) {
+            const targetBotId = pendingBotDetailId;
+            pendingBotDetailId = null;
             closeModal('nsfwModal');
             if (isAdult) {
                 isSessionNSFWVerified = true;
                 isNSFWBlocked = false;
                 sessionStorage.setItem('ethera_nsfw_session_verified', 'true');
                 sessionStorage.setItem('ethera_nsfw_session_blocked', 'false');
-                if (pendingBotDetailId) {
-                    showDetailModalDirectly(pendingBotDetailId);
-                    pendingBotDetailId = null;
+                if (targetBotId) {
+                    showDetailModalDirectly(targetBotId);
                 } else {
                     filterByCat('NSFW');
                 }
@@ -2220,39 +3176,45 @@
             container.innerHTML = '';
 
             guideBlocks.forEach((block) => {
+                if (!block || typeof block !== 'object') return;
+                const safeBlockId = escapeAttr(block.id || '');
                 if (block.type === 'image' || block.type === 'video' || block.type === 'media') {
-                    const isVideo = block.mediaType === 'video' || (block.url && (block.url.includes('.mp4') || block.url.includes('youtube.com') || block.url.includes('youtu.be') || block.url.startsWith('data:video/')));
-                    const ytId = extractYouTubeId(block.url);
+                    const rawUrl = typeof block.url === 'string' ? block.url : '';
+                    const safeMediaUrl = sanitizeSafeUrl(rawUrl, { allowDataMedia: true });
+                    const isVideo = block.mediaType === 'video' || (safeMediaUrl && (safeMediaUrl.includes('.mp4') || safeMediaUrl.includes('youtube.com') || safeMediaUrl.includes('youtu.be') || safeMediaUrl.startsWith('data:video/')));
+                    const ytId = extractYouTubeId(safeMediaUrl);
                     let mediaContent = '';
                     if (ytId) {
-                        mediaContent = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}" style="width:100%; aspect-ratio:16/9; border-radius:8px; border:none;" allowfullscreen></iframe>`;
-                    } else if (isVideo) {
-                        mediaContent = `<video src="${block.url}" class="guide-centered-video" controls playsinline preload="metadata"></video>`;
+                        mediaContent = `<iframe src="https://www.youtube-nocookie.com/embed/${escapeAttr(ytId)}" style="width:100%; aspect-ratio:16/9; border-radius:8px; border:none;" allowfullscreen></iframe>`;
+                    } else if (safeMediaUrl && isVideo) {
+                        mediaContent = `<video src="${escapeAttr(safeMediaUrl)}" class="guide-centered-video" controls playsinline preload="metadata"></video>`;
+                    } else if (safeMediaUrl) {
+                        mediaContent = `<img src="${escapeAttr(safeMediaUrl)}" class="guide-centered-image" alt="Minh họa">`;
                     } else {
-                        mediaContent = `<img src="${block.url}" class="guide-centered-image" alt="Minh họa">`;
+                        mediaContent = `<div style="padding:18px; color:#888; font-size:0.85rem;">Link media không hợp lệ hoặc không an toàn.</div>`;
                     }
 
                     container.innerHTML += `
-                        <div class="guide-centered-image-wrap" id="block_${block.id}">
+                        <div class="guide-centered-image-wrap" id="block_${safeBlockId}">
                             <div class="guide-image-bar"><span>✦ ${isVideo ? 'VIDEO MINH HỌA' : 'ẢNH MINH HỌA'}</span></div>
                             ${mediaContent}
-                            <div class="guide-image-caption" ${isCmsActive ? 'contenteditable="true"' : ''} onblur="updateGuideCaption('${block.id}', this.innerText)">${block.caption || 'Nội dung minh họa'}</div>
+                            <div class="guide-image-caption" ${isCmsActive ? 'contenteditable="true"' : ''} data-bid="${safeBlockId}" onblur="updateGuideCaption(this.dataset.bid, this.innerText)">${escapeHtml(block.caption || 'Nội dung minh họa')}</div>
                             ${isAdmin ? `
                                 <div style="display:flex; gap:8px; margin-top:12px; border-top:1px solid rgba(0,0,0,0.06); padding-top:8px; width:100%; justify-content:center;">
-                                    <button class="btn-brand" style="background:#ef4444; color:#fff; font-size:0.72rem; padding:4px 10px;" onclick="removeGuideBlock('${block.id}')">Xóa Mục Này</button>
+                                    <button class="btn-brand" style="background:#ef4444; color:#fff; font-size:0.72rem; padding:4px 10px;" data-bid="${safeBlockId}" onclick="removeGuideBlock(this.dataset.bid)">Xóa Mục Này</button>
                                 </div>
                             ` : ''}
                         </div>
                     `;
                 } else {
                     container.innerHTML += `
-                        <div class="guide-block" id="block_${block.id}">
-                            <div class="guide-block-title" ${isCmsActive ? 'contenteditable="true"' : ''} onblur="updateGuideTitle('${block.id}', this.innerText)">${block.title || 'Mục Hướng Dẫn'}</div>
-                            <div class="guide-block-text" ${isCmsActive ? 'contenteditable="true"' : ''} onblur="updateGuideText('${block.id}', this.innerText)">${autoLinkUrls(block.text || '')}</div>
+                        <div class="guide-block" id="block_${safeBlockId}">
+                            <div class="guide-block-title" ${isCmsActive ? 'contenteditable="true"' : ''} data-bid="${safeBlockId}" onblur="updateGuideTitle(this.dataset.bid, this.innerText)">${escapeHtml(block.title || 'Mục Hướng Dẫn')}</div>
+                            <div class="guide-block-text" ${isCmsActive ? 'contenteditable="true"' : ''} data-bid="${safeBlockId}" onblur="updateGuideText(this.dataset.bid, this.innerText)">${autoLinkUrls(block.text || '')}</div>
                             ${isAdmin ? `
                                 <div style="display:flex; gap:8px; margin-top:16px; border-top:1px solid rgba(0,0,0,0.06); padding-top:10px;">
-                                    <button class="btn-brand" style="background:#4f46e5; color:#fff; font-size:0.72rem; padding:4px 10px;" onclick="openGuideMediaModal('${block.id}')">+ Chèn Ảnh / Video Dưới Đoạn Này</button>
-                                    <button class="btn-brand" style="background:#ef4444; color:#fff; font-size:0.72rem; padding:4px 10px;" onclick="removeGuideBlock('${block.id}')">Xóa Mục Này</button>
+                                    <button class="btn-brand" style="background:#4f46e5; color:#fff; font-size:0.72rem; padding:4px 10px;" data-bid="${safeBlockId}" onclick="openGuideMediaModal(this.dataset.bid)">+ Chèn Ảnh / Video Dưới Đoạn Này</button>
+                                    <button class="btn-brand" style="background:#ef4444; color:#fff; font-size:0.72rem; padding:4px 10px;" data-bid="${safeBlockId}" onclick="removeGuideBlock(this.dataset.bid)">Xóa Mục Này</button>
                                 </div>
                             ` : ''}
                         </div>
@@ -2351,6 +3313,49 @@
         }
 
         /* 5. ROSTER BOTS & SHOWCASE */
+        function updateFeaturedDots(totalCount) {
+            const dotsWrap = document.getElementById('featuredDotsWrap');
+            const prevBtn = document.getElementById('featuredPrevBtn');
+            const nextBtn = document.getElementById('featuredNextBtn');
+            const matrix = document.getElementById('featuredMatrixContainer');
+            const count = typeof totalCount === 'number'
+                ? totalCount
+                : (matrix ? matrix.querySelectorAll('.featured-super-card').length : 0);
+
+            if (prevBtn) prevBtn.style.display = count > 1 ? 'flex' : 'none';
+            if (nextBtn) nextBtn.style.display = count > 1 ? 'flex' : 'none';
+            if (!dotsWrap) return;
+
+            if (count <= 1) {
+                dotsWrap.innerHTML = '';
+                dotsWrap.style.display = 'none';
+                return;
+            }
+            dotsWrap.style.display = 'flex';
+            dotsWrap.innerHTML = Array.from({ length: count }, (_, idx) => (
+                `<button type="button" class="featured-dot ${idx === currentFeaturedIndex ? 'active' : ''}" onclick="goToFeaturedSlide(${idx})" aria-label="Mẫu ${idx + 1}"></button>`
+            )).join('');
+        }
+
+        function goToFeaturedSlide(index) {
+            const matrix = document.getElementById('featuredMatrixContainer');
+            if (!matrix) return;
+            const cards = matrix.querySelectorAll('.featured-super-card');
+            if (cards.length === 0) return;
+            currentFeaturedIndex = (index + cards.length) % cards.length;
+            const targetCard = cards[currentFeaturedIndex];
+            if (targetCard) {
+                const targetLeft = targetCard.offsetLeft - matrix.offsetLeft;
+                matrix.scrollTo({ left: targetLeft, behavior: 'smooth' });
+            }
+            updateFeaturedDots(cards.length);
+            if (isFeaturedInView && !isFeaturedHovered) startFeaturedAutoScroll();
+        }
+
+        function stepFeaturedSlide(delta) {
+            goToFeaturedSlide(currentFeaturedIndex + delta);
+        }
+
         function renderFeaturedShowcase(featuredBots) {
             const container = document.getElementById('featuredMatrixContainer');
             const wrap = document.getElementById('featuredShowcaseWrap');
@@ -2360,10 +3365,12 @@
             if (!featuredBots || featuredBots.length === 0) {
                 wrap.style.display = 'none';
                 stopFeaturedAutoScroll();
+                updateFeaturedDots(0);
                 return;
             }
 
             wrap.style.display = 'block';
+            if (currentFeaturedIndex >= featuredBots.length) currentFeaturedIndex = 0;
 
             if (featuredBots.length >= 2) {
                 counterLabel.style.display = 'block';
@@ -2376,29 +3383,35 @@
 
             featuredBots.forEach((bot, index) => {
                 const bCats = bot.categories || (bot.category ? [bot.category] : ['SFW']);
-                const hasLiked = localStorage.getItem('liked_bot_' + bot.id) === 'true';
-                const tagsList = bot.tags && bot.tags.length > 0 ? bot.tags.slice(0, 4).map(t => `<span class="spec-capsule">#${t}</span>`).join('') : '';
+                const hasLiked = hasUserLiked(bot);
+                const displayLikes = getDisplayLikes(bot);
+                const safeBotId = escapeAttr(bot.id);
+                const safeName = escapeHtml(bot.name);
+                const safeImg = escapeAttr(sanitizeSafeUrl(bot.image, { allowDataMedia: true }) || DEFAULT_BOT_AVATAR);
+                const safeBg = escapeAttr(sanitizeSafeUrl(bot.bgImage || bot.image, { allowDataMedia: true }) || DEFAULT_BOT_BG);
+                const safeDesc = escapeHtml(bot.desc || 'Nguyên mẫu cao cấp được tinh chỉnh đặc biệt bởi Ethera Atelier.');
+                const tagsList = bot.tags && bot.tags.length > 0 ? bot.tags.slice(0, 3).map(t => `<span class="spec-capsule">#${escapeHtml(t)}</span>`).join('') : '';
 
                 container.innerHTML += `
-                    <div class="featured-super-card" data-findex="${index}" onclick="handleCardClick('${bot.id}')">
+                    <div class="featured-super-card" data-findex="${index}" data-bot-id="${safeBotId}" onclick="handleCardClick(this.dataset.botId)">
                         <div class="featured-card-bg-wrap">
-                            <img src="${bot.bgImage || bot.image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80'}" class="featured-bg-art" alt="${bot.name}">
+                            <img src="${safeBg}" class="featured-bg-art" alt="${safeName}" loading="lazy" decoding="async">
                             <div class="featured-visual-overlay"></div>
                         </div>
 
                         <div class="featured-card-left">
                             <div class="featured-avatar-halo">
-                                <img src="${bot.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'}" alt="${bot.name}">
+                                <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async">
                             </div>
                         </div>
 
                         <div class="featured-card-content">
                             <div>
                                 <div class="featured-spec-code">
-                                    <span>SERIES // ${bCats.join(' · ')}</span>
+                                    <span>SERIES // ${escapeHtml(bCats.join(' · '))}</span>
                                 </div>
-                                <h3 class="featured-name">${bot.name}</h3>
-                                <p class="featured-desc">${bot.desc || 'Nguyên mẫu cao cấp được tinh chỉnh đặc biệt bởi Ethera Atelier.'}</p>
+                                <h3 class="featured-name">${safeName}</h3>
+                                <p class="featured-desc">${safeDesc}</p>
                                 <div class="featured-specs-row">
                                     <span class="spec-capsule" style="border-color:var(--crimson); color:var(--crimson);">⭐ ADMIN PICK</span>
                                     ${tagsList}
@@ -2406,11 +3419,11 @@
                             </div>
 
                             <div class="featured-action-bar">
-                                <button class="like-btn ${hasLiked ? 'liked' : ''}" style="color:#cbd5e1; font-size: 0.95rem;" onclick="toggleLikeBot(event, '${bot.id}')">
-                                    ♥ <span>${bot.likes || 0}</span>
+                                <button class="like-btn ${hasLiked ? 'liked' : ''}" style="color:#cbd5e1; font-size: 0.95rem;" data-bot-id="${safeBotId}" onclick="toggleLikeBot(event, this.dataset.botId)">
+                                    ♥ <span>${displayLikes}</span>
                                 </button>
                                 ${isAdmin ? `
-                                    <button class="btn-brand" style="background:#8b5cf6; color:#fff; font-size:0.72rem; padding:6px 12px;" onclick="toggleFeaturedChar(event, '${bot.id}')">
+                                    <button class="btn-brand" style="background:#8b5cf6; color:#fff; font-size:0.72rem; padding:6px 12px;" data-bot-id="${safeBotId}" onclick="toggleFeaturedChar(event, this.dataset.botId)">
                                         ⭐ Bỏ Tiêu Biểu
                                     </button>
                                 ` : ''}
@@ -2419,6 +3432,8 @@
                     </div>
                 `;
             });
+
+            updateFeaturedDots(featuredBots.length);
 
             let userScrollTimer = null;
             container.onscroll = () => {
@@ -2436,7 +3451,10 @@
                                 closestIdx = idx;
                             }
                         });
-                        currentFeaturedIndex = closestIdx;
+                        if (closestIdx !== currentFeaturedIndex) {
+                            currentFeaturedIndex = closestIdx;
+                            updateFeaturedDots(cards.length);
+                        }
                     }
                 }, 150);
             };
@@ -2462,6 +3480,7 @@
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     isFeaturedInView = entry.isIntersecting;
+                    wrap.classList.toggle('in-view', isFeaturedInView);
                     if (isFeaturedInView) {
                         startFeaturedAutoScroll();
                     } else {
@@ -2494,6 +3513,7 @@
                     const targetLeft = targetCard.offsetLeft - matrix.offsetLeft;
                     matrix.scrollTo({ left: targetLeft, behavior: 'smooth' });
                 }
+                updateFeaturedDots(freshCards.length);
             }, 10000);
         }
 
@@ -2504,15 +3524,87 @@
             }
         }
 
+        function getMasonryColumnCount() {
+            const w = window.innerWidth;
+            if (w <= 768) return 2;
+            if (w < 1100) return 3;
+            return 4;
+        }
+
+        let lastMasonryColCount = getMasonryColumnCount();
+        window.addEventListener('resize', () => {
+            const nextCount = getMasonryColumnCount();
+            if (nextCount !== lastMasonryColCount) {
+                lastMasonryColCount = nextCount;
+                renderBots();
+            }
+        });
+
+        const DRIVE_CATS = ['SFW', 'NSFW', 'Ngoài lề'];
+
+        function syncDriveModeUI() {
+            const bar = document.getElementById('driveModeBar');
+            if (!bar) return;
+            const activeCat = DRIVE_CATS.find(c => selectedTags.includes(c)) || 'ALL';
+            bar.querySelectorAll('.drive-mode-pill[data-mode]').forEach(btn => {
+                const mode = btn.getAttribute('data-mode');
+                btn.classList.toggle('active', mode === activeCat && !(mode === 'ALL' && filterFavoritesOnly));
+            });
+            const favBtn = document.getElementById('driveFavBtn');
+            if (favBtn) favBtn.classList.toggle('active', filterFavoritesOnly);
+            const favCountEl = document.getElementById('favCountBadge');
+            if (favCountEl) {
+                const favTotal = bots.filter(b => {
+                    const bCats = b.categories || (b.category ? [b.category] : []);
+                    if (isNSFWBlocked && (bCats.includes('NSFW') || (b.tags && b.tags.includes('18+')))) return false;
+                    return hasUserLiked(b);
+                }).length;
+                favCountEl.textContent = String(favTotal);
+            }
+        }
+
+        function setDriveMode(mode) {
+            if (mode === 'NSFW' && !isSessionNSFWVerified) {
+                handleNSFWClick();
+                return;
+            }
+            filterFavoritesOnly = false;
+            selectedTags = selectedTags.filter(t => !DRIVE_CATS.includes(t));
+            if (mode !== 'ALL') {
+                selectedTags.push(mode);
+            }
+            renderChips();
+            renderTagTray();
+            onFilterOrSortChanged();
+        }
+
+        function toggleFavoritesFilter() {
+            filterFavoritesOnly = !filterFavoritesOnly;
+            onFilterOrSortChanged();
+        }
+
+        function scrollToTopSmooth() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (!btn) return;
+            btn.classList.toggle('visible', window.scrollY > 500);
+        }, { passive: true });
+
         function renderBots() {
             const container = document.getElementById('charContainer');
             const paginationBox = document.getElementById('paginationContainer');
             const searchVal = botSearchInput.value.toLowerCase().trim();
             const sortVal = document.getElementById('sortSelector').value;
 
+            syncDriveModeUI();
+
             let filtered = bots.filter(b => {
                 const bCats = b.categories || (b.category ? [b.category] : []);
                 if (isNSFWBlocked && (bCats.includes('NSFW') || (b.tags && b.tags.includes('18+')))) return false;
+                if (filterFavoritesOnly && !hasUserLiked(b)) return false;
                 const matchText = (b.name || '').toLowerCase().includes(searchVal) || (b.desc || '').toLowerCase().includes(searchVal);
                 const matchTags = selectedTags.length === 0 || selectedTags.every(t => (b.tags && b.tags.includes(t)) || bCats.includes(t));
                 return matchText && matchTags;
@@ -2528,19 +3620,50 @@
             filtered.sort((a, b) => {
                 if (a.pinned && !b.pinned) return -1;
                 if (!a.pinned && b.pinned) return 1;
-                if (sortVal === 'newest') return (b.timestamp || b.id || 0) - (a.timestamp || a.id || 0);
-                if (sortVal === 'oldest') return (a.timestamp || a.id || 0) - (b.timestamp || b.id || 0);
-                if (sortVal === 'likes') return (b.likes || 0) - (a.likes || 0);
+                if (sortVal === 'newest') return extractTimestamp(b) - extractTimestamp(a);
+                if (sortVal === 'oldest') return extractTimestamp(a) - extractTimestamp(b);
+                if (sortVal === 'likes') return getDisplayLikes(b) - getDisplayLikes(a);
                 return 0;
             });
 
             container.innerHTML = '';
+
+            if (!rosterLoaded && !rosterLoadError) {
+                const colCount = getMasonryColumnCount();
+                lastMasonryColCount = colCount;
+                const skeletonCount = colCount * 2;
+                const frag = document.createDocumentFragment();
+                const colBuffers = Array.from({ length: colCount }, () => []);
+                for (let i = 0; i < skeletonCount; i++) {
+                    colBuffers[i % colCount].push(`
+                        <div class="char-skeleton-card" aria-hidden="true">
+                            <div class="char-skeleton-banner"></div>
+                            <div class="char-skeleton-line"></div>
+                            <div class="char-skeleton-line short"></div>
+                        </div>
+                    `);
+                }
+                colBuffers.forEach(items => {
+                    const colEl = document.createElement('div');
+                    colEl.className = 'char-masonry-col';
+                    colEl.innerHTML = items.join('');
+                    frag.appendChild(colEl);
+                });
+                container.appendChild(frag);
+                if (paginationBox) paginationBox.innerHTML = '';
+                return;
+            }
             
             if (filtered.length === 0) {
+                const emptyText = rosterLoadError
+                    ? 'Không thể tải dữ liệu từ Firebase. Vui lòng kiểm tra kết nối mạng và thử tải lại trang!'
+                    : (filterFavoritesOnly
+                        ? 'Bạn chưa bấm ♥ thích nhân vật nào. Hãy thả tim các mẫu Satoru yêu thích để lưu vào danh sách này!'
+                        : 'Kho dữ liệu hiện chưa có nguyên mẫu nào. Các nguyên mẫu Satoru sẽ sớm được cập nhật tại đây!');
                 container.innerHTML = `
                     <div class="empty-roster-box">
                         <span>✦</span>
-                        Kho dữ liệu hiện chưa có nguyên mẫu nào. Các nguyên mẫu Satoru sẽ sớm được cập nhật tại đây!
+                        ${emptyText}
                     </div>
                 `;
                 if (paginationBox) paginationBox.innerHTML = '';
@@ -2555,52 +3678,70 @@
             const startIndex = (currentPage - 1) * BOTS_PER_PAGE;
             const paginatedBots = filtered.slice(startIndex, startIndex + BOTS_PER_PAGE);
 
-            paginatedBots.forEach(bot => {
-                const tagsList = bot.tags && bot.tags.length > 0 ? `#${bot.tags.join(' #')}` : '';
-                const bCats = bot.categories || (bot.category ? [bot.category] : ['SFW']);
-                const badgesHtml = bCats.map(c => `<span class="char-badge">${c}</span>`).join('');
-                const hasLiked = localStorage.getItem('liked_bot_' + bot.id) === 'true';
+            const colCount = getMasonryColumnCount();
+            lastMasonryColCount = colCount;
+            const colBuffers = Array.from({ length: colCount }, () => []);
 
-                container.innerHTML += `
+            paginatedBots.forEach((bot, idx) => {
+                const tagsList = bot.tags && bot.tags.length > 0 ? `#${bot.tags.map(t => escapeHtml(t)).join(' #')}` : '';
+                const bCats = bot.categories || (bot.category ? [bot.category] : ['SFW']);
+                const badgesHtml = bCats.map(c => `<span class="char-badge">${escapeHtml(c)}</span>`).join('');
+                const hasLiked = hasUserLiked(bot);
+                const displayLikes = getDisplayLikes(bot);
+                const safeBotId = escapeAttr(bot.id);
+                const safeName = escapeHtml(bot.name);
+                const safeImg = escapeAttr(sanitizeSafeUrl(bot.image, { allowDataMedia: true }) || DEFAULT_BOT_AVATAR);
+                const safeBg = sanitizeSafeUrl(bot.bgImage, { allowDataMedia: true });
+
+                colBuffers[idx % colCount].push(`
                     <div class="char-card reveal active ${bot.pinned ? 'is-pinned' : ''}">
                         ${bot.pinned ? `<div class="pin-badge">📌 ĐÃ GHIM</div>` : ''}
                         
-                        <div class="char-header-banner" onclick="handleCardClick('${bot.id}')">
-                            ${bot.bgImage ? `<img src="${bot.bgImage}" class="char-bg-cover">` : ''}
+                        <div class="char-header-banner" data-bot-id="${safeBotId}" onclick="handleCardClick(this.dataset.botId)">
+                            ${safeBg ? `<img src="${escapeAttr(safeBg)}" class="char-bg-cover" alt="${safeName}" loading="lazy" decoding="async">` : ''}
                             <div class="char-bg-gradient"></div>
                             <div class="char-badge-list">${badgesHtml}</div>
                             <div class="char-avatar-glow-box">
-                                <img src="${bot.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'}" class="char-img" alt="${bot.name}">
+                                <img src="${safeImg}" class="char-img" alt="${safeName}" loading="lazy" decoding="async">
                             </div>
                         </div>
 
                         <div class="char-body">
-                            <div onclick="handleCardClick('${bot.id}')" style="cursor:pointer;">
-                                <h3 class="char-name">${bot.name}</h3>
+                            <div data-bot-id="${safeBotId}" onclick="handleCardClick(this.dataset.botId)" style="cursor:pointer;">
+                                <h3 class="char-name">${safeName}</h3>
                                 ${bot.desc ? `<p class="char-desc">${autoLinkUrls(bot.desc)}</p>` : ''}
                             </div>
                             <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(0,0,0,0.06); padding-top:8px; margin-top:8px; gap:8px;">
                                 <span class="char-tags-text">${tagsList}</span>
-                                <button class="like-btn ${hasLiked ? 'liked' : ''}" onclick="toggleLikeBot(event, '${bot.id}')">
-                                    ♥ <span>${bot.likes || 0}</span>
+                                <button class="like-btn ${hasLiked ? 'liked' : ''}" data-bot-id="${safeBotId}" onclick="toggleLikeBot(event, this.dataset.botId)">
+                                    ♥ <span>${displayLikes}</span>
                                 </button>
                             </div>
                             ${isAdmin ? `
                                 <div style="display:flex; gap:4px; margin-top:8px; padding-top:8px; border-top:1px dashed #ccc; flex-wrap:wrap;">
-                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:#f0ede4; color:#000;" onclick="editChar('${bot.id}')">Sửa</button>
-                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:${bot.pinned ? '#f59e0b' : '#3b82f6'}; color:#fff;" onclick="togglePinChar('${bot.id}')">
+                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:#f0ede4; color:#000;" data-bot-id="${safeBotId}" onclick="editChar(this.dataset.botId)">Sửa</button>
+                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:${bot.pinned ? '#f59e0b' : '#3b82f6'}; color:#fff;" data-bot-id="${safeBotId}" onclick="togglePinChar(this.dataset.botId)">
                                         ${bot.pinned ? 'Bỏ Ghim' : '📌 Ghim'}
                                     </button>
-                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:${bot.featured ? '#10b981' : '#8b5cf6'}; color:#fff;" onclick="toggleFeaturedChar(event, '${bot.id}')">
+                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:${bot.featured ? '#10b981' : '#8b5cf6'}; color:#fff;" data-bot-id="${safeBotId}" onclick="toggleFeaturedChar(event, this.dataset.botId)">
                                         ${bot.featured ? 'Bỏ Tiêu Biểu' : '⭐ Tiêu Biểu'}
                                     </button>
-                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:var(--crimson); color:#fff;" onclick="deleteChar('${bot.id}')">Xóa</button>
+                                    <button class="btn-brand" style="flex:1; padding:4px; font-size:0.7rem; background:var(--crimson); color:#fff;" data-bot-id="${safeBotId}" onclick="deleteChar(this.dataset.botId)">Xóa</button>
                                 </div>
                             ` : ''}
                         </div>
                     </div>
-                `;
+                `);
             });
+
+            const frag = document.createDocumentFragment();
+            colBuffers.forEach(items => {
+                const colEl = document.createElement('div');
+                colEl.className = 'char-masonry-col';
+                colEl.innerHTML = items.join('');
+                frag.appendChild(colEl);
+            });
+            container.appendChild(frag);
 
             renderGooglePagination(totalPages);
         }
@@ -2647,31 +3788,24 @@
         function togglePinChar(id) {
             const bot = bots.find(b => String(b.id) === String(id));
             if (!bot) return;
-            bot.pinned = !bot.pinned;
-            if (db) db.ref('roster/' + bot.id).set(bot);
+            const fbKey = bot._fbKey || bot.id;
+            if (db) db.ref('roster/' + fbKey + '/pinned').set(!bot.pinned);
         }
 
         function toggleFeaturedChar(e, id) {
             if (e && e.stopPropagation) e.stopPropagation();
             const bot = bots.find(b => String(b.id) === String(id));
             if (!bot) return;
-            bot.featured = !bot.featured;
-            if (db) db.ref('roster/' + bot.id).set(bot);
+            const fbKey = bot._fbKey || bot.id;
+            if (db) db.ref('roster/' + fbKey + '/featured').set(!bot.featured);
         }
 
         function toggleLikeBot(e, id) {
             if (e && e.stopPropagation) e.stopPropagation();
             const bot = bots.find(b => String(b.id) === String(id));
             if (!bot) return;
-            const key = 'liked_bot_' + bot.id;
-            const hasLiked = localStorage.getItem(key) === 'true';
-
-            if (!hasLiked) {
-                bot.likes = (bot.likes || 0) + 1; localStorage.setItem(key, 'true');
-            } else {
-                bot.likes = Math.max(0, (bot.likes || 1) - 1); localStorage.removeItem(key);
-            }
-            if (db) db.ref('roster/' + bot.id).set(bot);
+            const fbKey = bot._fbKey || bot.id;
+            toggleFirebaseNodeLike(`roster/${fbKey}`, hasUserLiked(bot), `bot_${fbKey}`);
         }
 
         function handleCardClick(id) {
@@ -2697,26 +3831,43 @@
             const bot = bots.find(b => String(b.id) === String(id));
             if (!bot) return;
 
+            try {
+                history.replaceState(null, '', '#bot=' + encodeURIComponent(id));
+            } catch (e) {}
+
+            const shareBtn = document.getElementById('detailShareCardBtn');
+            if (shareBtn) {
+                shareBtn.textContent = '🔗 Chia sẻ thẻ';
+                shareBtn.classList.remove('copied');
+            }
+
             const modalBannerBg = document.getElementById('modalBannerBg');
-            if (bot.bgImage) {
-                modalBannerBg.style.backgroundImage = `url('${bot.bgImage}')`;
+            const safeBgCss = sanitizeCssBgUrl(bot.bgImage);
+            if (safeBgCss) {
+                modalBannerBg.style.backgroundImage = `url("${safeBgCss}")`;
                 modalBannerBg.style.display = 'block';
             } else {
+                modalBannerBg.style.backgroundImage = '';
                 modalBannerBg.style.display = 'none';
             }
 
-            document.getElementById('detailImg').src = bot.image || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
+            document.getElementById('detailImg').src = sanitizeSafeUrl(bot.image, { allowDataMedia: true }) || DEFAULT_BOT_AVATAR;
             const bCats = bot.categories || (bot.category ? [bot.category] : ['SFW']);
             
             document.getElementById('detailCat').innerText = `SERIES // ${bCats.join(', ')}`;
-            document.getElementById('detailTitle').innerText = bot.name;
+            document.getElementById('detailTitle').innerText = bot.name || '';
             
             const tagsContainer = document.getElementById('detailTags');
+            tagsContainer.innerHTML = '';
             if (bot.tags && bot.tags.length > 0) {
-                tagsContainer.innerHTML = bot.tags.map(t => `<span class="detail-tag-pill">#${t}</span>`).join('');
+                bot.tags.forEach(t => {
+                    const pill = document.createElement('span');
+                    pill.className = 'detail-tag-pill';
+                    pill.textContent = `#${t}`;
+                    tagsContainer.appendChild(pill);
+                });
                 tagsContainer.style.display = 'flex';
             } else {
-                tagsContainer.innerHTML = '';
                 tagsContainer.style.display = 'none';
             }
             
@@ -2746,14 +3897,25 @@
 
             const linksContainer = document.getElementById('detailChatLinksContainer');
             linksContainer.innerHTML = '';
-            const chatLinks = bot.links && bot.links.length > 0 ? bot.links : (bot.link ? [{ label: 'Vào đoạn chat', url: bot.link }] : []);
+            const chatLinks = normalizeBotLinks(bot);
+
             chatLinks.forEach(item => {
-                if (item.url) {
-                    linksContainer.innerHTML += `
-                        <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="modal-chat-btn">
-                            ${item.label || 'Vào đoạn chat'} ↗
-                        </a>
-                    `;
+                const safeUrl = sanitizeSafeUrl(item.url);
+                if (safeUrl) {
+                    const a = document.createElement('a');
+                    a.href = safeUrl;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'modal-chat-btn';
+                    a.textContent = `${item.label || 'Vào đoạn chat'} ↗`;
+                    linksContainer.appendChild(a);
+                } else {
+                    const invalidBtn = document.createElement('span');
+                    invalidBtn.className = 'modal-chat-btn';
+                    invalidBtn.style.opacity = '0.5';
+                    invalidBtn.style.cursor = 'not-allowed';
+                    invalidBtn.textContent = `${item.label || 'Link'} (URL không hợp lệ)`;
+                    linksContainer.appendChild(invalidBtn);
                 }
             });
 
@@ -2761,16 +3923,71 @@
             openModalById('charDetailModal');
         }
 
+        function copyShareCardUrl(btn) {
+            const baseUrl = window.location.href.split('#')[0];
+            const shareUrl = (currentCharId !== null && currentCharId !== undefined)
+                ? `${baseUrl}#bot=${encodeURIComponent(currentCharId)}`
+                : window.location.href;
+            const onSuccess = () => {
+                if (!btn) return;
+                btn.textContent = '✓ Đã chép link thẻ';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '🔗 Chia sẻ thẻ';
+                    btn.classList.remove('copied');
+                }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).then(onSuccess).catch(() => fallbackCopyText(shareUrl, onSuccess));
+            } else {
+                fallbackCopyText(shareUrl, onSuccess);
+            }
+        }
+
+        function fallbackCopyText(text, cb) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                if (cb) cb();
+            } catch (e) {}
+        }
+
         function addLinkRow(label = 'Vào đoạn chat', url = '') {
             const container = document.getElementById('formLinksListContainer');
             const row = document.createElement('div');
             row.className = 'form-link-row';
             row.style.cssText = 'display:flex; gap:6px; margin-bottom:6px;';
-            row.innerHTML = `
-                <input type="text" class="link-label-input" placeholder="Tên nút" value="${label}" style="flex:1; font-size:13px; padding:6px 8px;">
-                <input type="text" class="link-url-input" placeholder="URL link bot" value="${url}" style="flex:1.6; font-size:13px; padding:6px 8px;">
-                <button type="button" class="btn-brand" style="background:#ef4444; color:#fff; padding:4px 8px;" onclick="this.parentElement.remove()">✕</button>
-            `;
+
+            const labelInput = document.createElement('input');
+            labelInput.type = 'text';
+            labelInput.className = 'link-label-input';
+            labelInput.placeholder = 'Tên nút';
+            labelInput.value = label || '';
+            labelInput.style.cssText = 'flex:1; font-size:13px; padding:6px 8px;';
+
+            const urlInput = document.createElement('input');
+            urlInput.type = 'text';
+            urlInput.className = 'link-url-input';
+            urlInput.placeholder = 'URL link bot';
+            urlInput.value = url || '';
+            urlInput.style.cssText = 'flex:1.6; font-size:13px; padding:6px 8px;';
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-brand';
+            delBtn.style.cssText = 'background:#ef4444; color:#fff; padding:4px 8px;';
+            delBtn.textContent = '✕';
+            delBtn.onclick = () => row.remove();
+
+            row.appendChild(labelInput);
+            row.appendChild(urlInput);
+            row.appendChild(delBtn);
             container.appendChild(row);
         }
 
@@ -2819,10 +4036,9 @@
             
             const linksContainer = document.getElementById('formLinksListContainer');
             linksContainer.innerHTML = '';
-            if (b.links && b.links.length > 0) {
-                b.links.forEach(l => addLinkRow(l.label, l.url));
-            } else if (b.link) {
-                addLinkRow('Vào đoạn chat', b.link);
+            const normalizedLinks = normalizeBotLinks(b);
+            if (normalizedLinks.length > 0) {
+                normalizedLinks.forEach(l => addLinkRow(l.label, l.url));
             } else {
                 addLinkRow('Vào đoạn chat', '');
             }
@@ -2833,7 +4049,9 @@
 
         function deleteChar(id) {
             if (confirm("Ethera, bạn muốn xóa vĩnh viễn nhân vật này khỏi database?")) {
-                if (db) db.ref('roster/' + id).remove();
+                const bot = bots.find(b => String(b.id) === String(id));
+                const fbKey = (bot && bot._fbKey) ? bot._fbKey : id;
+                if (db) db.ref('roster/' + fbKey).remove();
             }
         }
 
@@ -2855,56 +4073,85 @@
 
             const linkRows = document.querySelectorAll('.form-link-row');
             const links = [];
+            let invalidUrl = null;
             linkRows.forEach(row => {
                 const label = row.querySelector('.link-label-input').value.trim() || 'Vào đoạn chat';
-                const url = row.querySelector('.link-url-input').value.trim();
-                if (url) links.push({ label, url });
+                const rawUrl = row.querySelector('.link-url-input').value.trim();
+                if (!rawUrl) return;
+                const safeUrl = sanitizeSafeUrl(rawUrl);
+                if (!safeUrl) {
+                    invalidUrl = rawUrl;
+                    return;
+                }
+                links.push({ label, url: safeUrl });
             });
+
+            if (invalidUrl) {
+                alert(`URL link không hợp lệ hoặc không an toàn: ${invalidUrl}`);
+                return;
+            }
 
             const urlImg = document.getElementById('formImg').value.trim();
             const fileInput = document.getElementById('formImgFile');
             const urlBgImg = document.getElementById('formBgImg').value.trim();
             const fileBgInput = document.getElementById('formBgImgFile');
 
-            let finalImg = urlImg;
+            let finalImg = urlImg ? sanitizeSafeUrl(urlImg, { allowDataMedia: true }) : '';
+            if (urlImg && !finalImg) {
+                alert("Link ảnh chân dung không hợp lệ.");
+                return;
+            }
             if (fileInput.files && fileInput.files[0]) {
-                finalImg = await readFileAsBase64(fileInput.files[0]);
+                finalImg = await compressImageFileToDataUrl(fileInput.files[0], 800, 0.85);
             } else if (!finalImg && editId) {
                 const oldBot = bots.find(b => String(b.id) === String(editId));
                 finalImg = oldBot ? oldBot.image : '';
             }
 
-            let finalBgImg = urlBgImg;
+            let finalBgImg = urlBgImg ? sanitizeSafeUrl(urlBgImg, { allowDataMedia: true }) : '';
+            if (urlBgImg && !finalBgImg) {
+                alert("Link ảnh nền banner không hợp lệ.");
+                return;
+            }
             if (fileBgInput.files && fileBgInput.files[0]) {
-                finalBgImg = await readFileAsBase64(fileBgInput.files[0]);
+                finalBgImg = await compressImageFileToDataUrl(fileBgInput.files[0], 1280, 0.82);
             } else if (!finalBgImg && editId) {
                 const oldBot = bots.find(b => String(b.id) === String(editId));
                 finalBgImg = oldBot ? oldBot.bgImage : '';
             }
 
             const botId = editId ? String(editId) : 'bot_' + Date.now();
-            const existingBot = bots.find(b => String(b.id) === String(botId));
+            const existingBot = editId ? bots.find(b => String(b.id) === String(botId)) : null;
 
-            const botData = {
+            const editableFields = {
                 id: botId,
                 name,
                 categories: selectedCats,
                 category: selectedCats[0],
                 tags,
-                image: finalImg || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+                image: finalImg || DEFAULT_BOT_AVATAR,
                 bgImage: finalBgImg || '',
                 desc,
                 prologue,
                 opening,
                 links,
-                link: links.length > 0 ? links[0].url : '',
-                likes: existingBot ? (existingBot.likes || 0) : 0,
-                pinned: existingBot ? (existingBot.pinned || false) : false,
-                featured: existingBot ? (existingBot.featured || false) : false,
-                timestamp: existingBot ? existingBot.timestamp : Date.now()
+                link: links.length > 0 ? links[0].url : ''
             };
 
-            if (db) db.ref('roster/' + botData.id).set(botData);
+            if (db) {
+                if (existingBot) {
+                    const fbKey = existingBot._fbKey || botId;
+                    db.ref('roster/' + fbKey).update(editableFields);
+                } else {
+                    db.ref('roster/' + botId).set({
+                        ...editableFields,
+                        likes: 0,
+                        pinned: false,
+                        featured: false,
+                        timestamp: Date.now()
+                    });
+                }
+            }
             closeModal('adminFormModal');
         }
 
@@ -2915,6 +4162,37 @@
                 reader.onerror = (e) => reject(e);
                 reader.readAsDataURL(file);
             });
+        }
+
+        async function compressImageFileToDataUrl(file, maxDim = 900, quality = 0.85) {
+            if (!file) return '';
+            if (file.type === 'image/gif') return readFileAsBase64(file);
+            try {
+                const dataUrl = await readFileAsBase64(file);
+                const img = await new Promise((resolve, reject) => {
+                    const im = new Image();
+                    im.onload = () => resolve(im);
+                    im.onerror = reject;
+                    im.src = dataUrl;
+                });
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                if (!w || !h) return dataUrl;
+                if (w > maxDim || h > maxDim) {
+                    const ratio = Math.min(maxDim / w, maxDim / h);
+                    w = Math.round(w * ratio);
+                    h = Math.round(h * ratio);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const out = canvas.toDataURL('image/webp', quality);
+                return (out && out.startsWith('data:image/webp')) ? out : canvas.toDataURL('image/jpeg', quality);
+            } catch (e) {
+                return readFileAsBase64(file);
+            }
         }
 
         function getRealTime() {
@@ -2945,8 +4223,29 @@
             return minT;
         }
 
+        function attachCommentPaths(rawNodeMap, basePath, contextKey, isNested = false) {
+            if (!isNested && contextKey) commentNodeIndex[contextKey] = {};
+            if (!rawNodeMap || typeof rawNodeMap !== 'object') return [];
+            return Object.entries(rawNodeMap).map(([fbKey, item]) => {
+                if (!item || typeof item !== 'object') return null;
+                const nodeId = (item.id !== undefined && item.id !== null) ? String(item.id) : String(fbKey);
+                const nodePath = `${basePath}/${fbKey}`;
+                const cloned = { ...item, id: nodeId, _fbPath: nodePath };
+                if (contextKey) commentNodeIndex[contextKey][nodeId] = cloned;
+                if (item.replies && typeof item.replies === 'object') {
+                    cloned.replies = attachCommentPaths(item.replies, `${nodePath}/replies`, contextKey, true);
+                }
+                return cloned;
+            }).filter(Boolean);
+        }
+
+        function getCommentNode(contextKey, id) {
+            const map = commentNodeIndex[contextKey];
+            return map ? map[String(id)] || null : null;
+        }
+
         function getTotalThreadLikes(item) {
-            let total = Number(item.likes) || 0;
+            let total = getDisplayLikes(item);
             if (item.replies) {
                 const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
                 for (let r of repArray) total += getTotalThreadLikes(r);
@@ -2978,32 +4277,93 @@
 
         function postCharComment(e) {
             e.preventDefault();
+            if (!currentCharId) return;
             const author = isAdmin ? adminCustomName : document.getElementById('charCommentAuthor').value.trim();
             const text = document.getElementById('charCommentText').value.trim();
+            if (!author || !text) return;
             if (!isAdmin) localStorage.setItem('ethera_username', author);
 
             const newC = {
-                id: 'c_' + Date.now(), author, text, time: getRealTime(), timestamp: Date.now(),
-                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken, replies: []
+                id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                author, text, time: getRealTime(), timestamp: Date.now(),
+                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken
             };
 
             if (db) db.ref(`char_comments/${currentCharId}/${newC.id}`).set(newC);
             document.getElementById('charCommentText').value = '';
         }
 
+        function countCommentNodes(list) {
+            if (!Array.isArray(list)) return 0;
+            let count = 0;
+            for (const item of list) {
+                if (!item) continue;
+                count += 1;
+                if (item.replies) {
+                    const reps = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
+                    count += countCommentNodes(reps);
+                }
+            }
+            return count;
+        }
+
+        function preserveReplyBoxStateAndRender(feed, html) {
+            if (!feed) return;
+            const openBoxIds = Array.from(feed.querySelectorAll('.reply-box.open')).map(el => el.id).filter(Boolean);
+            const drafts = {};
+            feed.querySelectorAll('.reply-box input').forEach(inp => {
+                if (inp.id && inp.value) drafts[inp.id] = inp.value;
+            });
+            const activeEl = document.activeElement;
+            const hasFocus = activeEl && feed.contains(activeEl) && activeEl.id;
+            const focusedId = hasFocus ? activeEl.id : null;
+            const selStart = (hasFocus && typeof activeEl.selectionStart === 'number') ? activeEl.selectionStart : null;
+            const selEnd = (hasFocus && typeof activeEl.selectionEnd === 'number') ? activeEl.selectionEnd : null;
+
+            feed.innerHTML = html;
+
+            openBoxIds.forEach(boxId => {
+                const box = document.getElementById(boxId);
+                if (box) box.classList.add('open');
+            });
+            Object.entries(drafts).forEach(([inpId, val]) => {
+                const inp = document.getElementById(inpId);
+                if (inp) inp.value = val;
+            });
+            if (focusedId) {
+                const restored = document.getElementById(focusedId);
+                if (restored) {
+                    try { restored.focus({ preventScroll: true }); } catch (e) { restored.focus(); }
+                    try {
+                        if (selStart !== null && selEnd !== null && restored.setSelectionRange) {
+                            restored.setSelectionRange(selStart, selEnd);
+                        }
+                    } catch (e) {}
+                }
+            }
+        }
+
         function renderCharComments(botId) {
             const feed = document.getElementById('charCommentFeed');
             const sortVal = document.getElementById('charCommentSortSelect').value;
+            const countBadge = document.getElementById('charCommentCountBadge');
 
             if (activeCharCommentsListener) activeCharCommentsListener.off();
 
             if (db) {
+                const ctxKey = `char_${botId}`;
                 activeCharCommentsListener = db.ref(`char_comments/${botId}`);
                 activeCharCommentsListener.on('value', (snapshot) => {
                     const data = snapshot.val();
-                    const comments = data ? Object.values(data) : [];
+                    const comments = data ? attachCommentPaths(data, `char_comments/${botId}`, ctxKey) : [];
+                    if (countBadge) {
+                        const totalCount = countCommentNodes(comments);
+                        countBadge.textContent = totalCount > 0 ? `(${totalCount})` : '';
+                    }
                     const sorted = sortCommentThreads(comments, sortVal);
-                    feed.innerHTML = buildThreadTreeHTML(sorted, `char_${botId}`, 0);
+                    preserveReplyBoxStateAndRender(feed, buildThreadTreeHTML(sorted, ctxKey, 0));
+                }, (err) => {
+                    console.warn('Firebase char_comments read error:', err);
                 });
             }
         }
@@ -3012,11 +4372,13 @@
             e.preventDefault();
             const author = isAdmin ? adminCustomName : document.getElementById('forumAuthor').value.trim();
             const text = document.getElementById('forumMsg').value.trim();
+            if (!author || !text) return;
             if (!isAdmin) localStorage.setItem('ethera_username', author);
 
             const newPost = {
-                id: 'f_' + Date.now(), author, text, time: getRealTime(), timestamp: Date.now(),
-                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken, replies: []
+                id: 'f_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                author, text, time: getRealTime(), timestamp: Date.now(),
+                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken
             };
 
             if (db) db.ref('forum/' + newPost.id).set(newPost);
@@ -3027,7 +4389,7 @@
             const feed = document.getElementById('forumFeed');
             const sortVal = document.getElementById('forumSortSelect').value;
             const sorted = sortCommentThreads(globalThreads, sortVal);
-            feed.innerHTML = buildThreadTreeHTML(sorted, 'forum', 0);
+            preserveReplyBoxStateAndRender(feed, buildThreadTreeHTML(sorted, 'forum', 0));
         }
 
         function buildThreadTreeHTML(list, contextKey, depth) {
@@ -3036,10 +4398,12 @@
                 return '';
             }
 
+            const safeCtx = escapeAttr(contextKey);
             return list.map(item => {
                 const canDelete = isAdmin || (item.userToken === userToken);
-                // Kiểm tra lượt like riêng theo từng máy dựa trên localStorage
-                const hasLiked = localStorage.getItem('liked_comment_' + item.id) === 'true';
+                const hasLiked = hasUserLiked(item);
+                const displayLikes = getDisplayLikes(item);
+                const safeId = escapeAttr(item.id);
                 let childrenHTML = '';
                 if (item.replies) {
                     const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
@@ -3055,24 +4419,24 @@
                     <div class="${nodeClass} ${item.pinned ? 'is-pinned' : ''}">
                         <div class="comment-header">
                             <span class="comment-user" style="color:${item.isAdmin ? 'var(--crimson)' : '#fff'};">
-                                ${item.author} ${item.isAdmin ? '<span style="font-size:0.6rem; background:var(--crimson); color:#fff; padding:1px 5px; border-radius:3px;">ADMIN</span>' : ''}
+                                ${escapeHtml(item.author)} ${item.isAdmin ? '<span style="font-size:0.6rem; background:var(--crimson); color:#fff; padding:1px 5px; border-radius:3px;">ADMIN</span>' : ''}
                                 ${item.pinned ? '<span style="font-size:0.6rem; background:#f59e0b; color:#000; font-weight:700; padding:1px 5px; border-radius:3px;">📌 ĐÃ GHIM</span>' : ''}
                                 ${item.adminLiked ? `<span class="admin-heart-badge">💙 <span>Tác giả đã tim</span></span>` : ''}
                             </span>
-                            <span class="comment-time">${item.time}</span>
+                            <span class="comment-time">${escapeHtml(item.time)}</span>
                         </div>
                         <div class="comment-msg">${autoLinkUrls(item.text)}</div>
                         <div class="comment-actions">
-                            <button class="action-btn ${hasLiked ? 'liked' : ''}" onclick="toggleLike('${contextKey}', '${item.id}')">♥ <span>${item.likes || 0}</span></button>
-                            ${isAdmin ? `<button class="action-btn" style="color:#60a5fa;" onclick="toggleAdminHeart('${contextKey}', '${item.id}')">${item.adminLiked ? '💙 Bỏ Tim' : '💙 Tim Admin'}</button>` : ''}
-                            <button class="action-btn" onclick="toggleReplyBox('${item.id}')">↳ Trả lời</button>
-                            ${isAdmin ? `<button class="action-btn" style="color:#f59e0b;" onclick="togglePinComment('${contextKey}', '${item.id}')">${item.pinned ? 'Bỏ ghim' : '📌 Ghim'}</button>` : ''}
-                            ${canDelete ? `<button class="action-btn del-btn" onclick="deleteCommentNode('${contextKey}', '${item.id}')">Xóa</button>` : ''}
+                            <button class="action-btn ${hasLiked ? 'liked' : ''}" data-ctx="${safeCtx}" data-cid="${safeId}" onclick="toggleLike(this.dataset.ctx, this.dataset.cid)">♥ <span>${displayLikes}</span></button>
+                            ${isAdmin ? `<button class="action-btn" style="color:#60a5fa;" data-ctx="${safeCtx}" data-cid="${safeId}" onclick="toggleAdminHeart(this.dataset.ctx, this.dataset.cid)">${item.adminLiked ? '💙 Bỏ Tim' : '💙 Tim Admin'}</button>` : ''}
+                            <button class="action-btn" data-cid="${safeId}" onclick="toggleReplyBox(this.dataset.cid)">↳ Trả lời</button>
+                            ${isAdmin ? `<button class="action-btn" style="color:#f59e0b;" data-ctx="${safeCtx}" data-cid="${safeId}" onclick="togglePinComment(this.dataset.ctx, this.dataset.cid)">${item.pinned ? 'Bỏ ghim' : '📌 Ghim'}</button>` : ''}
+                            ${canDelete ? `<button class="action-btn del-btn" data-ctx="${safeCtx}" data-cid="${safeId}" onclick="deleteCommentNode(this.dataset.ctx, this.dataset.cid)">Xóa</button>` : ''}
                         </div>
                         
-                        <div id="replyBox_${item.id}" class="reply-box">
-                            <input type="text" id="replyInput_${item.id}" placeholder="Viết câu trả lời..." style="flex:1;">
-                            <button class="btn-brand" style="padding:4px 10px; font-size:0.75rem;" onclick="submitNestedReply('${contextKey}', '${item.id}')">Gửi</button>
+                        <div id="replyBox_${safeId}" class="reply-box">
+                            <input type="text" id="replyInput_${safeId}" data-ctx="${safeCtx}" data-cid="${safeId}" onkeydown="if(event.key==='Enter'){event.preventDefault();submitNestedReply(this.dataset.ctx,this.dataset.cid);}" placeholder="Viết câu trả lời..." style="flex:1;">
+                            <button class="btn-brand" style="padding:4px 10px; font-size:0.75rem;" data-ctx="${safeCtx}" data-cid="${safeId}" onclick="submitNestedReply(this.dataset.ctx, this.dataset.cid)">Gửi</button>
                         </div>
                         ${childrenHTML}
                     </div>
@@ -3080,175 +4444,79 @@
             }).join('');
         }
 
-        function toggleReplyBox(id) { 
+        function toggleReplyBox(id) {
             const box = document.getElementById(`replyBox_${id}`);
-            if (box) box.classList.toggle('open'); 
+            if (box) {
+                box.classList.toggle('open');
+                if (box.classList.contains('open')) {
+                    const inp = document.getElementById(`replyInput_${id}`);
+                    if (inp) inp.focus();
+                }
+            }
         }
 
         function toggleAdminHeart(contextKey, id) {
-            const dbPath = contextKey === 'forum' ? 'forum' : `char_comments/${contextKey.replace('char_', '')}`;
-            if (db) {
-                db.ref(dbPath).once('value', (snap) => {
-                    const data = snap.val();
-                    if (data) {
-                        const list = Object.values(data);
-                        toggleAdminHeartRecursively(list, String(id));
-                        const obj = {}; list.forEach(item => obj[item.id] = item);
-                        db.ref(dbPath).set(obj);
-                    }
-                });
-            }
-        }
-
-        function toggleAdminHeartRecursively(items, targetId) {
-            for (let item of items) {
-                if (String(item.id) === targetId) { item.adminLiked = !item.adminLiked; return true; }
-                if (item.replies) {
-                    const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
-                    if (toggleAdminHeartRecursively(repArray, targetId)) return true;
-                }
-            }
-            return false;
+            if (!isAdmin || !db) return;
+            const node = getCommentNode(contextKey, id);
+            if (!node || !node._fbPath) return;
+            db.ref(`${node._fbPath}/adminLiked`).set(!node.adminLiked);
         }
 
         function submitNestedReply(contextKey, parentId) {
             const input = document.getElementById(`replyInput_${parentId}`);
+            if (!input) return;
             const text = input.value.trim();
             if (!text) return;
-            const author = isAdmin ? adminCustomName : (localStorage.getItem('ethera_username') || "Khách");
+            const parentNode = getCommentNode(contextKey, parentId);
+            if (!parentNode || !parentNode._fbPath) return;
 
-            const newRep = {
-                id: 'rep_' + Date.now(), author, text, time: getRealTime(), timestamp: Date.now(),
-                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken, replies: []
-            };
-            const dbPath = contextKey === 'forum' ? 'forum' : `char_comments/${contextKey.replace('char_', '')}`;
-
-            if (db) {
-                db.ref(dbPath).once('value', (snap) => {
-                    const data = snap.val();
-                    if (data) {
-                        const list = Object.values(data);
-                        addReplyRecursively(list, String(parentId), newRep);
-                        const obj = {}; list.forEach(item => obj[item.id] = item);
-                        db.ref(dbPath).set(obj);
-                    }
-                });
-            }
-            input.value = '';
-            toggleReplyBox(parentId);
-        }
-
-        function addReplyRecursively(items, targetId, newReply) {
-            for (let item of items) {
-                if (String(item.id) === targetId) {
-                    if (!item.replies) item.replies = [];
-                    if (!Array.isArray(item.replies)) item.replies = Object.values(item.replies);
-                    item.replies.push(newReply);
-                    return true;
-                }
-                if (item.replies) {
-                    const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
-                    if (addReplyRecursively(repArray, targetId, newReply)) return true;
-                }
-            }
-            return false;
-        }
-
-        /* XỬ LÝ LIKE BÌNH LUẬN CỘNG DỒN VÀ ĐỘC LẬP TỪNG THIẾT BỊ */
-        function toggleLike(contextKey, id) {
-            const key = 'liked_comment_' + id;
-            const hasLiked = localStorage.getItem(key) === 'true';
-            const isAddingLike = !hasLiked;
-
-            if (isAddingLike) {
-                localStorage.setItem(key, 'true');
+            const authorInputId = (contextKey && contextKey.startsWith('char_')) ? 'charCommentAuthor' : 'forumAuthor';
+            const authorInputEl = document.getElementById(authorInputId);
+            const inputAuthor = authorInputEl ? authorInputEl.value.trim() : '';
+            let author;
+            if (isAdmin) {
+                author = adminCustomName;
             } else {
-                localStorage.removeItem(key);
+                author = inputAuthor || localStorage.getItem('ethera_username') || "Khách";
+                if (inputAuthor) localStorage.setItem('ethera_username', inputAuthor);
             }
 
-            const dbPath = contextKey === 'forum' ? 'forum' : `char_comments/${contextKey.replace('char_', '')}`;
+            const targetPath = `${parentNode._fbPath}/replies`;
+            const newRep = {
+                id: 'rep_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                author, text, time: getRealTime(), timestamp: Date.now(),
+                likes: 0, adminLiked: false, pinned: false, isAdmin, userToken
+            };
+
+            input.value = '';
+            const box = document.getElementById(`replyBox_${parentId}`);
+            if (box) box.classList.remove('open');
+
             if (db) {
-                db.ref(dbPath).once('value', (snap) => {
-                    const data = snap.val();
-                    if (data) {
-                        const list = Object.values(data);
-                        toggleLikeRecursively(list, String(id), isAddingLike);
-                        const obj = {}; list.forEach(item => obj[item.id] = item);
-                        db.ref(dbPath).set(obj);
-                    }
-                });
+                db.ref(`${targetPath}/${newRep.id}`).set(newRep);
             }
         }
 
-        function toggleLikeRecursively(items, targetId, isAddingLike) {
-            for (let item of items) {
-                if (String(item.id) === targetId) {
-                    if (isAddingLike) {
-                        item.likes = (item.likes || 0) + 1;
-                    } else {
-                        item.likes = Math.max(0, (item.likes || 1) - 1);
-                    }
-                    return true;
-                }
-                if (item.replies) {
-                    const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
-                    if (toggleLikeRecursively(repArray, targetId, isAddingLike)) return true;
-                }
-            }
-            return false;
+        /* XỬ LÝ LIKE BÌNH LUẬN CỘNG DỒN VÀ ĐỘC LẬP TỪNG THIẾT BỊ QUA likedBy[userToken] + TRANSACTION */
+        function toggleLike(contextKey, id) {
+            const node = getCommentNode(contextKey, id);
+            if (!node || !node._fbPath) return;
+            toggleFirebaseNodeLike(node._fbPath, hasUserLiked(node), `comment_${node._fbPath}`);
         }
 
         function togglePinComment(contextKey, id) {
-            const dbPath = contextKey === 'forum' ? 'forum' : `char_comments/${contextKey.replace('char_', '')}`;
-            if (db) {
-                db.ref(dbPath).once('value', (snap) => {
-                    const data = snap.val();
-                    if (data) {
-                        const list = Object.values(data);
-                        togglePinRecursively(list, String(id));
-                        const obj = {}; list.forEach(item => obj[item.id] = item);
-                        db.ref(dbPath).set(obj);
-                    }
-                });
-            }
-        }
-
-        function togglePinRecursively(items, targetId) {
-            for (let item of items) {
-                if (String(item.id) === targetId) { item.pinned = !item.pinned; return true; }
-                if (item.replies) {
-                    const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
-                    if (togglePinRecursively(repArray, targetId)) return true;
-                }
-            }
-            return false;
+            if (!isAdmin || !db) return;
+            const node = getCommentNode(contextKey, id);
+            if (!node || !node._fbPath) return;
+            db.ref(`${node._fbPath}/pinned`).set(!node.pinned);
         }
 
         function deleteCommentNode(contextKey, id) {
+            const node = getCommentNode(contextKey, id);
+            if (!node || !node._fbPath) return;
+            if (!(isAdmin || node.userToken === userToken)) return;
             if (!confirm("Bạn có chắc chắn muốn xóa phản hồi này?")) return;
-            const dbPath = contextKey === 'forum' ? 'forum' : `char_comments/${contextKey.replace('char_', '')}`;
-            if (db) {
-                db.ref(dbPath).once('value', (snap) => {
-                    const data = snap.val();
-                    if (data) {
-                        let list = Object.values(data);
-                        list = deleteRecursively(list, String(id));
-                        const obj = {}; list.forEach(item => obj[item.id] = item);
-                        db.ref(dbPath).set(obj);
-                    }
-                });
-            }
-        }
-
-        function deleteRecursively(items, targetId) {
-            return items.filter(item => {
-                if (String(item.id) === targetId) return false;
-                if (item.replies) {
-                    const repArray = Array.isArray(item.replies) ? item.replies : Object.values(item.replies);
-                    item.replies = deleteRecursively(repArray, targetId);
-                }
-                return true;
-            });
+            if (db) db.ref(node._fbPath).remove();
         }
 
         function initReveal() {
